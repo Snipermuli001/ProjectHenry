@@ -1,0 +1,45 @@
+export type Station = {
+  id: string; name: string; language: string; genre: string; frequency: string;
+  stream: string; initials: string; group: "Kenya" | "KBC";
+};
+
+export const STATIONS: Station[] = [
+  {id:"classic-105",name:"Classic 105",language:"English • Kiswahili",genre:"Music, talk, entertainment",frequency:"105.2 FM",stream:"https://classic105-atunwadigital.streamguys1.com/classic105",initials:"C1",group:"Kenya"},
+  {id:"capital-fm",name:"Capital FM",language:"English",genre:"Music, news, talk",frequency:"98.4 FM",stream:"https://atunwadigital.streamguys1.com/capitalfm",initials:"CF",group:"Kenya"},
+  {id:"kiss-100",name:"Kiss 100",language:"English • Kiswahili",genre:"Hits, pop, entertainment",frequency:"100.3 FM",stream:"https://kiss100-atunwadigital.streamguys1.com/kiss100",initials:"K1",group:"Kenya"},
+  {id:"homeboyz-radio",name:"Homeboyz Radio",language:"English • Kiswahili",genre:"Urban music, hip hop",frequency:"103.5 FM",stream:"https://homeboyz-atunwadigital.streamguys1.com/homeboyz",initials:"HB",group:"Kenya"},
+  {id:"radio-citizen",name:"Radio Citizen",language:"Kiswahili",genre:"News, music, talk",frequency:"106.7 FM",stream:"https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen",initials:"RC",group:"Kenya"},
+  {id:"radio-jambo",name:"Radio Jambo",language:"Kiswahili",genre:"Sports, talk, music",frequency:"97.5 FM",stream:"https://radiojambo-atunwadigital.streamguys1.com/radiojambo",initials:"RJ",group:"Kenya"},
+  {id:"radio-maisha",name:"Radio Maisha",language:"Kiswahili",genre:"News, talk, music",frequency:"102.7 FM",stream:"https://radiomaisha-atunwadigital.streamguys1.com/radiomaisha",initials:"RM",group:"Kenya"},
+  {id:"east-fm",name:"East FM",language:"English • Asian languages",genre:"Bollywood, Asian music",frequency:"106.3 FM",stream:"https://eastfm-atunwadigital.streamguys1.com/eastfm",initials:"EF",group:"Kenya"},
+  {id:"musyi-fm",name:"Musyi FM",language:"Kikamba",genre:"Kamba culture, news, talk",frequency:"102.2 FM",stream:"https://musyifm-atunwadigital.streamguys1.com/musyifm",initials:"MY",group:"Kenya"},
+  {id:"kameme-fm",name:"Kameme FM",language:"Kikuyu",genre:"Local language, news, talk",frequency:"101.1 FM",stream:"https://kamemefm-atunwadigital.streamguys1.com/kamemefm",initials:"KM",group:"Kenya"},
+  {id:"inooro-fm",name:"Inooro FM",language:"Kikuyu",genre:"Kikuyu culture, news, talk",frequency:"98.9 FM",stream:"https://inoorofm-atunwadigital.streamguys1.com/inoorofm",initials:"IN",group:"Kenya"},
+  {id:"mulembe-fm",name:"Mulembe FM",language:"Luhya",genre:"Luhya culture, news, music",frequency:"97.9 FM",stream:"https://mulembefm-atunwadigital.streamguys1.com/mulembefm",initials:"ML",group:"Kenya"},
+  {id:"nrg-radio",name:"NRG Radio",language:"English",genre:"Urban music, hip hop, pop",frequency:"Online radio",stream:"https://streamingv2.shoutcast.com/nrg-radio-ke",initials:"NRG",group:"Kenya"},
+  {id:"mbaitu-fm",name:"Mbaitu FM",language:"Kikamba • Kiswahili",genre:"Kamba culture, news, gospel",frequency:"92.5 / 100.5 FM",stream:"https://201.netromedia.com/MbaituFM001/MbaituFM001/playlist.m3u8",initials:"MB",group:"Kenya"},
+  {id:"taach-fm",name:"Taach FM",language:"Kenyan local radio",genre:"Music, community, talk",frequency:"Online radio",stream:"https://pegasus.nucast.co.uk:8064/stream",initials:"TA",group:"Kenya"},
+  {id:"ramogi-fm",name:"Ramogi FM",language:"Dholuo",genre:"Luo news, music, community",frequency:"101.7 FM",stream:"https://ramogifm-atunwadigital.streamguys1.com/ramogifm",initials:"RA",group:"Kenya"},
+  {id:"egesa-fm",name:"Egesa FM",language:"Ekegusii",genre:"Gusii news, music, community",frequency:"94.6 FM",stream:"https://egesafm-atunwadigital.streamguys1.com/egesafm",initials:"EG",group:"Kenya"},
+  {id:"hot-96",name:"Hot 96",language:"English",genre:"Music, talk, current affairs",frequency:"96.0 FM",stream:"https://hot96-atunwadigital.streamguys1.com/hot96",initials:"H96",group:"Kenya"},
+  {id:"chamgei-fm",name:"Chamgei FM",language:"Kalenjin",genre:"Kalenjin news, music, community",frequency:"90.4 FM",stream:"https://chamgeifm-atunwadigital.streamguys1.com/chamgeifm",initials:"CH",group:"Kenya"},
+  {id:"bahari-fm",name:"Bahari FM",language:"Swahili",genre:"Coastal news, music, community",frequency:"Online radio",stream:"https://baharifm-atunwadigital.streamguys1.com/baharifm",initials:"BA",group:"Kenya"},
+  {id:"sulwe-fm",name:"Sulwe FM",language:"Luhya",genre:"Luhya news, music, community",frequency:"Online radio",stream:"https://sulwefm-atunwadigital.streamguys1.com/sulwefm",initials:"SU",group:"Kenya"},
+  {id:"wimwaro-fm",name:"Wimwaro FM",language:"Embu",genre:"Embu news, music, community",frequency:"93.0 FM",stream:"https://wimwarofm-atunwadigital.streamguys1.com/wimwarofm",initials:"WI",group:"Kenya"},
+  {id:"muuga-fm",name:"Muuga FM",language:"Meru",genre:"Meru news, music, community",frequency:"88.9 FM",stream:"https://muugafm-atunwadigital.streamguys1.com/muugafm",initials:"MU",group:"Kenya"},
+  {id:"vuuka-fm",name:"Vuuka FM",language:"Luhya",genre:"Luhya news, music, community",frequency:"Online radio",stream:"https://atunwadigital.streamguys1.com/vuukafm",initials:"VU",group:"Kenya"},
+  {id:"kbc-radio-taifa",name:"KBC Radio Taifa",language:"Kiswahili",genre:"National Swahili news, music, talk",frequency:"92.9 FM",stream:"https://stream.zeno.fm/ud2u96xst5quv",initials:"RT",group:"KBC"},
+  {id:"kbc-english-service",name:"KBC English Service",language:"English",genre:"National news, current affairs",frequency:"95.6 FM",stream:"https://stream.zeno.fm/mhmwnyyst5quv",initials:"ES",group:"KBC"},
+  {id:"kbc-coro-fm",name:"KBC Coro FM",language:"Gĩkũyũ",genre:"Culture, community programmes",frequency:"99.5 FM",stream:"https://stream.zeno.fm/xv5375hfkbruv",initials:"CO",group:"KBC"},
+  {id:"kbc-pwani-fm",name:"KBC Pwani FM",language:"Kiswahili",genre:"Coastal culture, news, entertainment",frequency:"104.7 FM",stream:"https://stream-153.zeno.fm/3fmgar1a94zuv",initials:"PF",group:"KBC"},
+  {id:"kbc-minto-fm",name:"KBC Minto FM",language:"Ekegusii",genre:"Kisii and Gusii culture, music",frequency:"101.7 FM",stream:"https://stream.zeno.fm/u3dw22zst5quv",initials:"MI",group:"KBC"},
+  {id:"kbc-mayienga-fm",name:"KBC Mayienga FM",language:"Dholuo",genre:"Luo music, news, community",frequency:"93.7 FM",stream:"https://stream.zeno.fm/ayw9hk0st5quv",initials:"MA",group:"KBC"},
+  {id:"kbc-mwatu-fm",name:"KBC Mwatu FM",language:"Kikamba",genre:"Kamba language, culture, news",frequency:"93.1 FM",stream:"https://stream-26.zeno.fm/ppe1pafexa0uv",initials:"MW",group:"KBC"},
+  {id:"kbc-kitwek-fm",name:"KBC Kitwek FM",language:"Kalenjin",genre:"Kalenjin language, culture, news",frequency:"92.9 FM",stream:"https://stream.zeno.fm/gh67mvp8f2zuv",initials:"KI",group:"KBC"},
+  {id:"kbc-mwago-fm",name:"KBC Mwago FM",language:"Kimeru",genre:"Meru language, culture",frequency:"103.0 FM",stream:"https://stream.zeno.fm/3bp7c3sfx98uv",initials:"MG",group:"KBC"},
+  {id:"kbc-eastern-service",name:"KBC Eastern Service",language:"Somali • Borana",genre:"Northern Kenya language programmes",frequency:"Online radio",stream:"https://stream.zeno.fm/v4hkyzy2tchvv",initials:"EA",group:"KBC"},
+  {id:"kbc-ingo-fm",name:"KBC Ingo FM",language:"Luhya",genre:"Western Kenya culture and entertainment",frequency:"100.5 FM",stream:"https://stream.zeno.fm/sxr6fxkgymzuv",initials:"IG",group:"KBC"},
+  {id:"kbc-iftiin-fm",name:"KBC Iftiin FM",language:"Somali",genre:"Somali news, culture, community",frequency:"101.9 FM",stream:"https://stream.zeno.fm/1v7yr8499yzuv",initials:"IF",group:"KBC"},
+  {id:"kbc-ngemi-fm",name:"KBC Ngemi FM",language:"Kiembu",genre:"Embu language and culture",frequency:"103.5 FM",stream:"https://stream.zeno.fm/bq8gnvsso0xuv",initials:"NG",group:"KBC"},
+  {id:"kbc-nosim-fm",name:"KBC Nosim FM",language:"Maa",genre:"Maa language and culture",frequency:"90.5 FM",stream:"https://stream.zeno.fm/nw5wm356998uv",initials:"NO",group:"KBC"}
+];
