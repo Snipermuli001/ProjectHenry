@@ -76,7 +76,34 @@ function createServer() {
               "https://stream-153.zeno.fm",
               "https://stream-26.zeno.fm"
             ],
-            connectDomains: []
+            connectDomains: [
+              "https://classic105-atunwadigital.streamguys1.com",
+              "https://atunwadigital.streamguys1.com",
+              "https://kiss100-atunwadigital.streamguys1.com",
+              "https://homeboyz-atunwadigital.streamguys1.com",
+              "https://radiocitizen-atunwadigital.streamguys1.com",
+              "https://radiojambo-atunwadigital.streamguys1.com",
+              "https://radiomaisha-atunwadigital.streamguys1.com",
+              "https://eastfm-atunwadigital.streamguys1.com",
+              "https://musyifm-atunwadigital.streamguys1.com",
+              "https://kamemefm-atunwadigital.streamguys1.com",
+              "https://inoorofm-atunwadigital.streamguys1.com",
+              "https://mulembefm-atunwadigital.streamguys1.com",
+              "https://streamingv2.shoutcast.com",
+              "https://201.netromedia.com",
+              "https://pegasus.nucast.co.uk",
+              "https://ramogifm-atunwadigital.streamguys1.com",
+              "https://egesafm-atunwadigital.streamguys1.com",
+              "https://hot96-atunwadigital.streamguys1.com",
+              "https://chamgeifm-atunwadigital.streamguys1.com",
+              "https://baharifm-atunwadigital.streamguys1.com",
+              "https://sulwefm-atunwadigital.streamguys1.com",
+              "https://wimwarofm-atunwadigital.streamguys1.com",
+              "https://muugafm-atunwadigital.streamguys1.com",
+              "https://stream.zeno.fm",
+              "https://stream-153.zeno.fm",
+              "https://stream-26.zeno.fm"
+            ]
           }
         }
       }
