@@ -1,0 +1,22 @@
+{
+  "name": "project-henry-radio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:widget": "vite build",
+    "dev": "npm run build:widget && wrangler dev",
+    "deploy": "npm run build:widget && wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2",
+    "vite-plugin-singlefile": "^2.3.0",
+    "wrangler": "^4.53.0"
+  }
+}
