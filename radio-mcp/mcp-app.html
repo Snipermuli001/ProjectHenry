@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Project Henry Radio</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <style>
+    :root{color-scheme:dark;--gold:#D8B65C;--gold2:#F2D98A;--ink:#000;--panel:#090806;--line:rgba(216,182,92,.25);--muted:#b9aa86}
+    *{box-sizing:border-box}body{margin:0;background:#000;color:#f8f3e6;font:14px/1.45 Inter,system-ui,sans-serif}
+    .shell{padding:16px;max-width:820px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .brand{font-weight:900;letter-spacing:.09em;font-size:12px}.brand b{color:var(--gold)}.live{font-size:10px;color:var(--gold2);border:1px solid var(--line);padding:6px 9px;border-radius:99px}
+    .hero{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,#0b0904,#000);margin-bottom:14px}
+    h1{font-size:clamp(24px,5vw,34px);line-height:1.05;margin:0 0 7px;letter-spacing:-.04em}h1 span{color:var(--gold)}
+    .sub{font-size:12px;color:var(--muted);margin:0}
+    .searchrow{display:flex;gap:8px;margin:12px 0}.search{flex:1;min-width:0;background:#080705;border:1px solid var(--line);color:#fff;padding:11px 13px;border-radius:11px;font:inherit}
+    .filter{background:#090806;border:1px solid var(--line);color:var(--gold2);padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:340px;overflow:auto;padding-right:2px}
+    .station{border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,#0b0905,#030303);padding:11px;min-width:0}
+    .station.active{border-color:var(--gold);box-shadow:0 0 0 1px #d8b65c55,0 0 22px #d8b65c12}
+    .stationtop{display:flex;align-items:flex-start;gap:8px}.monogram{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:9px;background:#d8b65c17;border:1px solid var(--line);color:var(--gold2);font-weight:900;font-size:11px}
+    .stationtext{min-width:0;flex:1}.stationtext strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stationtext small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .star{border:0;background:transparent;color:var(--gold2);font-size:19px;cursor:pointer;padding:0 2px}
+    .stationactions{display:flex;gap:6px;margin-top:9px}.playstation{flex:1;border:1px solid var(--line);background:#d8b65c17;color:#fff0bd;border-radius:8px;padding:8px;font-size:10px;font-weight:900;cursor:pointer}
+    .playstation:hover,.playstation.active{background:var(--gold);color:#080705}
+    .player{margin-top:13px;border:1px solid var(--line);border-radius:17px;background:#090806;padding:14px}
+    .now{font-size:9px;letter-spacing:.17em;color:var(--gold);font-weight:900}.nowtitle{font-size:18px;font-weight:800;margin:4px 0 1px}.nowmeta{font-size:11px;color:var(--muted)}
+    .controls{display:flex;align-items:center;gap:8px;margin-top:12px}.control{width:40px;height:38px;border:1px solid var(--line);border-radius:10px;background:#111;color:var(--gold2);font-weight:900;cursor:pointer}.control.primary{background:var(--gold);color:#090806;border-color:var(--gold)}
+    .volume{flex:1;min-width:50px;accent-color:var(--gold)}.status{margin-left:auto;font-size:10px;color:var(--muted);text-align:right}
+    .foot{font-size:9px;color:#766b51;margin-top:10px;text-align:center}
+    @media(max-width:480px){.shell{padding:11px}.list{grid-template-columns:1fr;max-height:300px}.hero{padding:15px}.status{max-width:90px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="head"><div class="brand">PROJECT <b>HENRY</b> / RADIO</div><div class="live">● LIVE RADIO PLAYER</div></header>
+    <section class="hero"><h1>Kenya is <span>on air.</span></h1><p class="sub">Your stations. Your sound. Listen directly from the broadcaster.</p></section>
+    <div class="searchrow"><input id="search" class="search" type="search" placeholder="Search stations, language or genre…" aria-label="Search stations"><button id="favourites" class="filter" type="button">★ SAVED</button></div>
+    <section id="stations" class="list" aria-label="Radio stations"><p class="sub">Loading your stations…</p></section>
+    <section class="player" aria-label="Audio player">
+      <div class="now" id="playerStatus">PROJECT HENRY RADIO</div><div class="nowtitle" id="playerTitle">Choose a station</div><div class="nowmeta" id="playerMeta">Select a station above to begin listening</div>
+      <div class="controls"><button id="toggle" class="control primary" type="button" aria-label="Play or pause">▶</button><button id="stop" class="control" type="button" aria-label="Stop">■</button><input id="volume" class="volume" type="range" min="0" max="1" step=".05" value=".85" aria-label="Volume"><span id="status" class="status">READY</span></div>
+      <audio id="audio" preload="none"></audio>
+    </section>
+    <p class="foot">Streams are supplied by their respective broadcasters. Availability depends on each station.</p>
+  </main>
+  <script type="module" src="/src/mcp-app.ts"></script>
+</body>
+</html>
