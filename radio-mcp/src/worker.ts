@@ -107,11 +107,11 @@ export default {
       return withCors(Response.json({ name: "Project Henry Radio", status: "ok", endpoint: "/mcp" }), origin);
     }
     if (url.pathname !== "/mcp") return withCors(new Response("Not found", { status: 404 }), origin);
-    if (request.method !== "POST" && request.method !== "GET" && request.method !== "DELETE") {
+    if (request.method !== "POST") {
       return withCors(new Response("Method not allowed", { status: 405 }), origin);
     }
     const server = createServer();
-    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     try {
       await server.connect(transport);
       const response = await transport.handleRequest(request);
