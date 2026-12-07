@@ -130,8 +130,11 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
     if (request.method === "OPTIONS") return withCors(new Response(null, { status: 204 }), origin);
+    if (url.pathname === "/player") {
+      return withCors(new Response(widgetHtml, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } }), origin);
+    }
     if (url.pathname === "/" || url.pathname === "/health") {
-      return withCors(Response.json({ name: "Project Henry Radio", status: "ok", endpoint: "/mcp" }), origin);
+      return withCors(Response.json({ name: "Project Henry Radio", status: "ok", player: "/player", endpoint: "/mcp" }), origin);
     }
     if (url.pathname !== "/mcp") return withCors(new Response("Not found", { status: 404 }), origin);
     if (request.method !== "POST") {
