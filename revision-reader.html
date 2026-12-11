@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>Document Reader | Project Henry</title>
+<style>
+:root{color-scheme:dark;--gold:#d8b65c;--bg:#080808;--line:#302a1e}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#eee;font:13px system-ui,sans-serif}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px;background:#111;border-bottom:1px solid var(--line)}
+button{background:#1b1b1b;border:1px solid #514326;color:#f2d98e;border-radius:8px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}
+#pageInfo,#status{color:#aaa;font-size:12px}#zoom{min-width:52px;text-align:center;color:#eee}
+#status{padding:22px;text-align:center}.page-wrap{padding:16px;display:flex;justify-content:center;align-items:flex-start}
+canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 5px 25px #0009}
+.error{color:#f0b7a8}.hidden{display:none}
+</style></head>
+<body>
+<header class="toolbar">
+<button id="prev" disabled>← Previous</button><span id="pageInfo">Page — / —</span><button id="next" disabled>Next →</button>
+<button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button>
+</header>
+<div id="status">Loading document…</div><main class="page-wrap"><canvas id="pageCanvas" class="hidden"></canvas></main>
+<script type="module">
+import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
+const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1,renderTask=null;
+const file=new URLSearchParams(location.search).get("file");
+function controls(){$("pageInfo").textContent="Page "+page+" / "+pdf.numPages;$("prev").disabled=page<=1;$("next").disabled=page>=pdf.numPages;$("zoom").textContent=Math.round(scale*100)+"%"}
+async function render(){if(!pdf)return;if(renderTask){try{renderTask.cancel();await renderTask.promise}catch{}}const p=await pdf.getPage(page);const canvas=$("pageCanvas"),ctx=canvas.getContext("2d");const base=p.getViewport({scale:1});const available=Math.max(280,document.querySelector(".page-wrap").clientWidth-32);const fit=Math.min(1.6,available/base.width);const viewport=p.getViewport({scale:fit*scale});const ratio=window.devicePixelRatio||1;canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";renderTask=p.render({canvasContext:ctx,viewport,transform:ratio!==1?[ratio,0,0,ratio,0,0]:null});try{await renderTask.promise;$("status").classList.add("hidden");canvas.classList.remove("hidden");controls()}catch(e){if(e?.name!=="RenderingCancelledException")throw e}}
+async function start(){if(!file)throw Error("No document was supplied.");const url=new URL(file,location.origin);if(url.origin!==location.origin)throw Error("The reader only accepts documents from Project Henry.");const task=pdfjsLib.getDocument({url:url.href});pdf=await task.promise;await render()}
+$("prev").onclick=()=>{if(page>1){page--;render()}};$("next").onclick=()=>{if(page<pdf.numPages){page++;render()}};$("minus").onclick=()=>{scale=Math.max(.5,scale-.1);render()};$("plus").onclick=()=>{scale=Math.min(2.5,scale+.1);render()};window.addEventListener("resize",()=>{if(pdf)render()});
+start().catch(e=>{$("status").textContent="Could not open this document: "+e.message;$("status").classList.add("error")});
+</script></body></html>
