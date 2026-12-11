@@ -1,6 +1,6 @@
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const SUPPORTED=new Set(["doc","docx","docm","dot","dotx","xls","xlsx","xlsm","ppt","pptx","pptm","pps","ppsx","odt","ods","odp","rtf","txt","csv","html","htm","jpg","jpeg","png","gif","bmp","tif","tiff","svg","webp","vsd","vsdx","pub","wpd","wps","xml","pdf"]);
-const safeName=value=>String(value||"revision-document").replace(/[\\\\/\\r\\n"]/g,"_").replace(/[^\\x20-\\x7E]/g,"_").slice(0,180);
+const safeName=value=>String(value||"revision-document").replaceAll("/","_").replaceAll("\\","_").replace(/[\r\n"]/g,"_").replace(/[^\x20-\x7E]/g,"_").slice(0,180);
 export async function onRequestGet({request,env}){
  const db=env.REVISION_DB,bucket=env.REVISION_FILES;
  if(!db||!bucket)return json({error:"Revision storage is not configured."},503);
