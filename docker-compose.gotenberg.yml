@@ -1,0 +1,32 @@
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+    expose:
+      - "3000"
+    networks:
+      - conversion
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - gotenberg
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      GOTENBERG_DOMAIN: ${GOTENBERG_DOMAIN}
+      GOTENBERG_USERNAME: ${GOTENBERG_USERNAME}
+      GOTENBERG_PASSWORD_HASH: ${GOTENBERG_PASSWORD_HASH}
+    volumes:
+      - ./Caddyfile.gotenberg:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - conversion
+networks:
+  conversion:
+volumes:
+  caddy_data:
+  caddy_config:
