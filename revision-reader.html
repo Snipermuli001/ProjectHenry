@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><title>Document Reader | Project Henry</title>
+<style>
+:root{color-scheme:dark;--gold:#d8b65c;--bg:#080808;--line:#302a1e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;height:100%;background:var(--bg);color:#eee;font:13px system-ui,sans-serif}
+#viewer{height:100dvh;min-height:420px;--oth-accent:#d8b65c;--oth-bg:#080808;--oth-surface:#111;--oth-border:#302a1e;--oth-text:#eee;--oth-radius:8px;--oth-font:system-ui,sans-serif}
+#status{position:fixed;z-index:5;inset:auto 12px 12px 12px;margin:auto;width:max-content;max-width:calc(100% - 24px);padding:9px 13px;border:1px solid #514326;border-radius:9px;background:#15120b;color:#f2d98e;font-size:12px}
+#error{display:none;position:fixed;inset:0;z-index:10;place-content:center;text-align:center;padding:28px;background:#080808;color:#eee}
+#error p{max-width:560px;color:#aaa;line-height:1.6}#error a{display:inline-block;margin:8px;color:#f2d98e;border:1px solid #514326;border-radius:8px;padding:9px 13px;text-decoration:none}
+</style>
+  <link rel="stylesheet" href="/css/responsive.css?v=1">
+</head>
+<body>
+<main id="viewer" aria-label="Document viewer"></main>
+<div id="status" role="status" aria-live="polite">Starting document reader…</div>
+<section id="error">
+  <h2>Unable to display this document</h2>
+  <p id="errorMessage">The file could not be opened in the browser.</p>
+  <a id="download" href="#" target="_blank" rel="noopener">DOWNLOAD ORIGINAL FILE ↗</a>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@meshesha/officetohtml@2/dist/officetohtml.umd.js"></script>
+<script>
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const file=params.get("file"),name=params.get("name")||"revision-document";
+ const status=document.getElementById("status"),error=document.getElementById("error");
+ const showError=message=>{status.hidden=true;document.getElementById("errorMessage").textContent=message;error.style.display="grid"};
+ if(!file){showError("No document was supplied to the reader.");return}
+ const url=new URL(file,location.origin);
+ if(url.origin!==location.origin){showError("For security, the reader only opens files served by Project Henry.");return}
+ document.getElementById("download").href=url.href;
+ if(!window.OfficeToHtml?.OfficeViewer){showError("The free viewer library could not load. Check your internet connection and reload, or download the original file.");return}
+ try{
+  const viewer=new window.OfficeToHtml.OfficeViewer("#viewer",{
+   theme:"dark",locale:"en",
+   sheet:{engine:"table"}
+  });
+  await viewer.load(url.href,{fileName:name});
+  status.hidden=true;
+ }catch(e){
+  showError("This format may not be supported by the browser viewer, or the document may be damaged. Supported formats include PDF, DOCX, XLS/XLSX, PPTX, ODS, common images and text. Legacy DOC/PPT and ODT/ODP files should be downloaded and opened in an office app.");
+ }
+})();
+</script>
+</body></html>
