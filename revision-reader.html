@@ -20,7 +20,7 @@
   <p id="errorMessage">The file could not be opened in the browser.</p>
   <a id="download" href="#" target="_blank" rel="noopener">DOWNLOAD ORIGINAL FILE ↗</a>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/@meshesha/officetohtml@2.0.0/dist/officetohtml.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@meshesha/officetohtml@2/dist/officetohtml.umd.js"></script>
 <script>
 (async()=>{
  const params=new URLSearchParams(location.search);
@@ -34,7 +34,7 @@
  if(!window.OfficeToHtml?.OfficeViewer){showError("The free viewer library could not load. Check your internet connection and reload, or download the original file.");return}
  try{
   const viewer=new window.OfficeToHtml.OfficeViewer("#viewer",{
-   theme:"dark",locale:"en",maxFileSize:35*1024*1024,
+   theme:"dark",locale:"en",
    sheet:{engine:"table"}
   });
   await viewer.load(url.href,{fileName:name});
