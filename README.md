@@ -13,7 +13,7 @@ Project Henry is a static HTML, CSS and JavaScript website hosted on **Cloudflar
 - `revision.html` — Revision Library interface for course-filtered full-text search across indexed passages.
 
 ## Deployment
-The production site is `https://henrymuli.pages.dev`. Cloudflare Pages deploys the static project from the GitHub `main` branch. Keep experimental changes on feature branches and merge them through pull requests.
+The production site is `https://projecthenry.pages.dev`. Cloudflare Pages deploys the static project from the GitHub `main` branch. Keep experimental changes on feature branches and merge them through pull requests.
 
 Cloudflare Pages Functions live under `functions/`; they provide the Watchtower tracking/data endpoints and radio-stream proxy. The legacy `netlify/` directory and `netlify.toml` are retained for reference and are not used by the Cloudflare Pages deployment.
 
@@ -35,4 +35,4 @@ The portfolio contains contact actions and social-link placeholders where a veri
 
 
 ## Revision Library
-The Revision Library is served on the same Pages domain at `/revision.html`. It uses the Pages Functions endpoints `/api/revision-search` and `/api/revision-file`. Required bindings: D1 database `REVISION_DB` pointing to `project-henry-revision-db`, and R2 bucket `REVISION_FILES` pointing to `project-henry-revision-files` (confirm the exact bucket name in Cloudflare before binding). No AI provider or separate AI Worker is used by this feature.
+The Revision Library is served on the same Pages domain at `/revision.html`. It uses the Pages Functions endpoints `/api/revision-search` and `/api/revision-file`. Required bindings: D1 database `REVISION_DB` pointing to `project-henry-revision-db`, and R2 bucket `REVISION_FILES` pointing to `project-henry-revision-files`. No AI provider or separate AI Worker is used by this feature.
