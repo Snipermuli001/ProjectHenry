@@ -1,6 +1,6 @@
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const SUPPORTED=new Set(["doc","docx","docm","dot","dotx","xls","xlsx","xlsm","ppt","pptx","pptm","pps","ppsx","odt","ods","odp","rtf","txt","csv","html","htm","jpg","jpeg","png","gif","bmp","tif","tiff","svg","webp","vsd","vsdx","pub","wpd","wps","xml","pdf"]);
-const safeName=value=>String(value||"revision-document").replace(/[\\r\\n"]/g,"_").replace(/[^\\x20-\\x7E]/g,"_").slice(0,180);
+const safeName=value=>String(value||"revision-document").replace(/[\\\\/\\r\\n"]/g,"_").replace(/[^\\x20-\\x7E]/g,"_").slice(0,180);
 export async function onRequestGet({request,env}){
  const db=env.REVISION_DB,bucket=env.REVISION_FILES;
  if(!db||!bucket)return json({error:"Revision storage is not configured."},503);
@@ -21,8 +21,8 @@ export async function onRequestGet({request,env}){
   }
   const base=String(env.GOTENBERG_URL||"").replace(/\\/+$/,"");
   if(!base)return json({error:"Document conversion is not configured yet. Set the GOTENBERG_URL Pages environment variable."},503);
+  if(object.size>35*1024*1024)return json({error:"This document is larger than the current 35 MB conversion limit."},413);
   const bytes=await object.arrayBuffer();
-  if(bytes.byteLength>35*1024*1024)return json({error:"This document is larger than the current 35 MB conversion limit."},413);
   const form=new FormData();
   form.append("files",new Blob([bytes],{type:d.mime_type||"application/octet-stream"}),filename);
   form.append("locale","en-KE");
