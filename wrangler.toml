@@ -1,0 +1,35 @@
+# Project Henry Cloudflare Pages configuration.
+# Bindings are explicitly defined for both Preview and Production.
+name = "projecthenry"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-23"
+
+[env.preview]
+[[env.preview.d1_databases]]
+binding = "REVISION_DB"
+database_name = "REVISION_DB"
+database_id = "72486e97-2093-4d9f-88bb-8c22ad3e198a"
+
+[[env.preview.d1_databases]]
+binding = "WATCHTOWER_DB"
+database_name = "WATCHTOWER_DB"
+database_id = "6a9d7b68-8783-4b74-9e2b-6b95506c4f3b"
+
+[[env.preview.r2_buckets]]
+binding = "REVISION_FILES"
+bucket_name = "project-henry-revision-files"
+
+[env.production]
+[[env.production.d1_databases]]
+binding = "REVISION_DB"
+database_name = "REVISION_DB"
+database_id = "72486e97-2093-4d9f-88bb-8c22ad3e198a"
+
+[[env.production.d1_databases]]
+binding = "WATCHTOWER_DB"
+database_name = "WATCHTOWER_DB"
+database_id = "6a9d7b68-8783-4b74-9e2b-6b95506c4f3b"
+
+[[env.production.r2_buckets]]
+binding = "REVISION_FILES"
+bucket_name = "project-henry-revision-files"
