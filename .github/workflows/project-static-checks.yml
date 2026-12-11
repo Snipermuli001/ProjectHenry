@@ -72,7 +72,7 @@ jobs:
               except Exception as exc:
                   errors.append(f"Could not parse {path}: {exc}")
 
-          known_routes = {"/watchtower-track", "/watchtower-data", "/api/radio-stream", "/admin"}
+          known_routes = {"/watchtower-track", "/watchtower-data", "/api/radio-stream", "/api/revision-file", "/api/revision-search", "/admin"}
           for path in html_files:
               source = path.read_text(encoding="utf-8")
               for raw in re.findall(r'(?:href|src)=["\']([^"\']+)["\']', source, re.I):
