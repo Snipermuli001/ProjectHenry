@@ -1,6 +1,0 @@
-{$GOTENBERG_DOMAIN} {
-  basic_auth {
-    {$GOTENBERG_USERNAME} {$GOTENBERG_PASSWORD_HASH}
-  }
-  reverse_proxy gotenberg:3000
-}
