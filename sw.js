@@ -1,4 +1,4 @@
-const CACHE_NAME='project-henry-v10';
+const CACHE_NAME='project-henry-v11';
 const CORE=['/','/index.html','/site.webmanifest','/desktop.webmanifest','/logog.png','/portrait1.png','/sphoto.png','/slogo.png','/desktopicon.ico','/games.html','/games/project-henry-journey/'];
 
 self.addEventListener('install',event=>{
