@@ -1,316 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Henry Muli Muthini Media Hub — movies, TV, trailers and streaming providers.">
-<title>MEDIA HUB | Henry Muli Muthini</title>
-<link rel="icon" href="logog.png" type="image/png"><link rel="apple-touch-icon" href="logog.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Project Henry TV Garden — discover free-to-watch live television channels from around the world.">
+<title>TV GARDEN | PROJECT HENRY</title>
+<link rel="icon" href="/logog.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
-:root{--bg:#000000;--bg2:#090806;--white:#F8F3E6;--muted:#B9AA86;--cyan:#D8B65C;--blue:#A77A2D;--violet:#F2D98A;--line:rgba(147,171,220,.14);--glass:rgba(8,15,36,.76)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 8%,rgba(216,182,92,.09),transparent 28%),radial-gradient(circle at 92% 20%,rgba(242,217,138,.11),transparent 32%);z-index:-5}
-.grid{position:fixed;inset:0;z-index:-4;opacity:.2;background-image:linear-gradient(rgba(216,182,92,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(216,182,92,.055) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-.orb{position:fixed;width:460px;height:460px;border-radius:50%;filter:blur(90px);opacity:.13;pointer-events:none;z-index:-3}.orb.a{background:var(--cyan);top:-250px;left:-180px}.orb.b{background:var(--violet);right:-240px;top:40%}
-.container{width:min(1180px,calc(100% - 36px));margin:auto}.top,.hero,.section,.cinejoy-float{position:relative;z-index:2}
-.top{position:sticky;top:14px;z-index:50;padding-top:14px}.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(5,8,22,.72);backdrop-filter:blur(18px);box-shadow:0 15px 60px rgba(0,0,0,.2)}
-.brand{font:700 19px "Space Grotesk";letter-spacing:.04em;color:var(--white);text-decoration:none}.brand b{color:var(--cyan)}.back{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted);padding:10px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none}.back:hover{color:var(--white);border-color:rgba(216,182,92,.4)}
-main{padding:76px 0 100px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--cyan);font-weight:800}.hero h1{font:700 clamp(52px,9vw,100px)/.88 "Space Grotesk";letter-spacing:-.065em;margin:16px 0}.hero h1 span{color:transparent;-webkit-text-stroke:1px rgba(245,248,255,.8)}.hero p{max-width:720px;color:var(--muted);font-size:15px;line-height:1.75}
-.hero-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.search{flex:1;min-width:230px;display:flex;background:rgba(7,14,34,.82);border:1px solid var(--line);border-radius:13px;overflow:hidden}.search input{flex:1;background:none;border:0;outline:0;color:var(--white);padding:14px 15px;font:inherit}.search button,.tool-btn{border:0;background:linear-gradient(135deg,rgba(216,182,92,.18),rgba(242,217,138,.18));color:var(--cyan);font-weight:800;font-size:10px;letter-spacing:.1em;padding:0 17px;cursor:pointer}.tool-btn{border:1px solid var(--line);border-radius:12px;padding:13px 15px;text-decoration:none;display:inline-flex;align-items:center}
-.pill-row{display:flex;gap:8px;overflow:auto;padding:20px 0 4px;scrollbar-width:none}.pill-row::-webkit-scrollbar{display:none}.pill{white-space:nowrap;border:1px solid var(--line);background:rgba(8,15,36,.72);color:#8fa0bd;padding:9px 12px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.08em;cursor:pointer}.pill.active,.pill:hover{color:var(--cyan);border-color:rgba(216,182,92,.35);box-shadow:0 0 22px rgba(216,182,92,.06)}
-.section{margin-top:58px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.section-head h2{font:700 25px "Space Grotesk";margin:0}.section-head span{color:#697995;font-size:9px;letter-spacing:.14em}.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.media-card{min-width:0;cursor:pointer;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(13,25,53,.86),rgba(6,11,29,.95));box-shadow:0 18px 45px rgba(0,0,0,.25);transition:.22s}.media-card:hover{transform:translateY(-5px);border-color:rgba(216,182,92,.28);box-shadow:0 22px 55px rgba(0,0,0,.34),0 0 25px rgba(216,182,92,.05)}
-.poster{aspect-ratio:2/3;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(216,182,92,.22),transparent 28%),linear-gradient(145deg,#101d42,#090d20)}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster.no-poster:after{content:"MEDIA";font:700 11px "Space Grotesk";letter-spacing:.18em;color:rgba(255,255,255,.32)}.poster .score{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.65);border:1px solid rgba(216,182,92,.25);padding:6px 7px;border-radius:8px;color:var(--cyan);font-size:9px;font-weight:800}/* Cinematic poster treatment */
-.poster{isolation:isolate;background:#000000}
-.poster::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,13,.02) 28%,rgba(3,5,13,.16) 48%,rgba(3,5,13,.92) 100%),linear-gradient(135deg,rgba(216,182,92,.08),transparent 45%,rgba(242,217,138,.12));opacity:.9;transition:opacity .3s}
-.poster::after{content:"";position:absolute;inset:auto 0 0;height:42%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(3,5,13,.92))}
-.poster img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s}
-.media-card:hover .poster img{transform:scale(1.07);filter:saturate(1.16) contrast(1.05) brightness(1.06)}
-.media-card:hover .poster::before{opacity:.55}
-.media-card{position:relative}
-.media-card::after{content:"▶";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.72);width:48px;height:48px;border:1px solid rgba(216,182,92,.65);border-radius:50%;display:grid;place-items:center;background:rgba(3,8,20,.58);backdrop-filter:blur(8px);color:var(--cyan);font-size:15px;z-index:5;opacity:0;box-shadow:0 0 30px rgba(216,182,92,.22);transition:.28s;pointer-events:none}
-.media-card:hover::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.poster .score{z-index:6}
-.info{position:relative;z-index:4;background:linear-gradient(180deg,rgba(7,12,28,.98),rgba(6,10,24,.96));border-top:1px solid rgba(216,182,92,.08)}
-.info h3{text-shadow:0 2px 12px rgba(0,0,0,.65)}
-@media(max-width:620px){.media-card::after{opacity:.82;transform:translate(-50%,-50%) scale(.82);width:42px;height:42px}.poster img{filter:saturate(1.08) contrast(1.03)}}
-.info{padding:12px}.info h3{font:700 14px "Space Grotesk";margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info p{margin:0;color:#72819e;font-size:9px}.watch{display:flex;gap:7px;margin-top:10px}.watch a{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 4px;color:#aab8d1;font-size:8px;font-weight:800;letter-spacing:.08em}.watch a:hover{color:var(--cyan);border-color:rgba(216,182,92,.35)}
-.providers{display:flex;flex-wrap:wrap;gap:9px}.provider{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,25,53,.82),rgba(6,11,29,.92));border-radius:13px;padding:12px 14px;color:#c4cee0;text-decoration:none;font-size:10px;font-weight:800}.provider:hover{color:var(--cyan);border-color:rgba(216,182,92,.3);transform:translateY(-2px)}.dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(216,182,92,.35)}
-.player{display:grid;grid-template-columns:1.4fr .9fr;gap:18px}.player-box{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000000;min-height:330px;box-shadow:0 25px 70px rgba(0,0,0,.35)}.player-box iframe{display:block;width:100%;height:100%;min-height:330px;border:0}.player-actions{padding:12px;background:rgba(3,7,18,.9);border-top:1px solid var(--line)}.watch-now{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 16px;border-radius:11px;text-decoration:none;color:#080705;background:linear-gradient(135deg,var(--cyan),#D8B65C);font-size:10px;font-weight:900;letter-spacing:.12em;box-shadow:0 0 25px rgba(216,182,92,.16);transition:.2s}.watch-now:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(216,182,92,.28)}.player-empty{min-height:330px;display:grid;place-items:center;text-align:center;padding:35px;color:#7383a0}.player-empty strong{display:block;color:#dce7fb;font:700 23px "Space Grotesk";margin-bottom:8px}.player-empty p{font-size:10px;line-height:1.7}.queue{border:1px solid var(--line);border-radius:20px;background:var(--glass);padding:18px}.queue h3{font:700 18px "Space Grotesk";margin:0 0 12px}.queue button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#b5c2d8;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}.queue button:hover{border-color:rgba(216,182,92,.3);color:var(--cyan)}.queue small{display:block;color:#667692;font-size:8px;margin-top:3px}
-.notice{border:1px solid rgba(216,182,92,.13);background:rgba(216,182,92,.035);border-radius:16px;padding:14px 16px;color:#71809b;font-size:9px;line-height:1.7}.notice b{color:#b9c7dc}
-/* Persistent CineJoy action */
-.cinejoy-float{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;justify-content:center;gap:11px;min-width:260px;padding:16px 30px;border:1px solid rgba(216,182,92,.7);border-radius:999px;background:linear-gradient(110deg,#D8B65C,#D8B65C 52%,#F2D98A);color:#080705;font:900 14px "Space Grotesk";letter-spacing:.14em;text-decoration:none;box-shadow:0 0 18px rgba(216,182,92,.7),0 0 45px rgba(242,217,138,.38),0 12px 35px rgba(0,0,0,.45);animation:cinejoyPulse 2.2s ease-in-out infinite;backdrop-filter:blur(12px)}
-.cinejoy-float:before{content:"▶";font-size:15px}.cinejoy-float:hover{transform:translateX(-50%) scale(1.04);box-shadow:0 0 25px rgba(216,182,92,.9),0 0 65px rgba(242,217,138,.5),0 14px 40px rgba(0,0,0,.5)}
-@keyframes cinejoyPulse{0%,100%{box-shadow:0 0 18px rgba(216,182,92,.65),0 0 45px rgba(242,217,138,.32),0 12px 35px rgba(0,0,0,.45)}50%{box-shadow:0 0 28px rgba(216,182,92,.95),0 0 70px rgba(242,217,138,.48),0 12px 35px rgba(0,0,0,.45)}}
-@media(max-width:620px){.cinejoy-float{bottom:14px;min-width:78%;padding:15px 20px;font-size:12px;letter-spacing:.11em}}
-@media(prefers-reduced-motion:reduce){.cinejoy-float{animation:none}}
-@media(max-width:950px){.rail{grid-template-columns:repeat(3,1fr)}.player{grid-template-columns:1fr}}
-@media(max-width:620px){.container{width:min(100% - 24px,1180px)}main{padding-top:55px}.hero h1{font-size:57px}.rail{grid-template-columns:repeat(2,1fr);gap:10px}.section-head h2{font-size:21px}.media-card{border-radius:13px}.info{padding:10px}.player-box iframe,.player-empty{min-height:230px}}
-
-/* Project Henry ambient particle field — shared across hub pages */
-.hub-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-.hub-particle{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:var(--cyan,#D8B65C);box-shadow:0 0 7px rgba(216,182,92,.55);opacity:.5;will-change:transform,opacity;animation:hubFloat linear infinite}
-.hub-particle:nth-child(7n){width:1px;height:1px;opacity:.32;box-shadow:0 0 4px rgba(242,217,138,.5);background:var(--violet,#F2D98A)}
-.hub-particle:nth-child(11n){width:3px;height:3px;opacity:.24;box-shadow:0 0 10px rgba(216,182,92,.3)}
-@keyframes hubFloat{0%{transform:translate3d(0,70px,0);opacity:0}10%{opacity:.45}50%{opacity:.6}90%{opacity:.32}100%{transform:translate3d(24px,-125vh,0);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hub-particle{animation:none!important;display:none}}
+:root{color-scheme:dark;--bg:#000;--panel:#090806;--panel2:#11100c;--gold:#D8B65C;--gold2:#F2D98A;--gold3:#A77A2D;--text:#F8F3E6;--muted:#9D9279;--line:rgba(216,182,92,.2);--green:#77d6a0}
+*{box-sizing:border-box}html{background:#000;scroll-behavior:smooth}body{margin:0;background:#000;color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,rgba(216,182,92,.10),transparent 35%),radial-gradient(ellipse at 90% 30%,rgba(167,122,45,.08),transparent 34%)}
+a{color:inherit}.wrap{width:min(1440px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:700 19px "Space Grotesk";letter-spacing:.04em;text-decoration:none}.brand b{color:var(--gold)}.nav-right{display:flex;align-items:center;gap:10px}.nav-link,.small-btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.1em;background:#050505;cursor:pointer}.nav-link:hover,.small-btn:hover{color:var(--gold2);border-color:var(--gold)}
+main{padding:42px 0 80px}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:22px 0 30px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.24em}.hero h1{font:700 clamp(44px,7vw,82px)/.92 "Space Grotesk";letter-spacing:-.065em;margin:13px 0}.hero h1 span{color:transparent;-webkit-text-stroke:1px rgba(248,243,230,.75)}.hero p{color:var(--muted);max-width:650px;font-size:13px;line-height:1.7;margin:0}.hero-side{text-align:right;color:var(--muted);font-size:10px;line-height:1.8}.hero-side strong{display:block;color:var(--gold2);font:700 25px "Space Grotesk"}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 230px auto;gap:10px;margin:14px 0}.search{display:flex;min-width:0;border:1px solid var(--line);border-radius:12px;background:#080705;overflow:hidden}.search input{width:100%;min-width:0;padding:14px 15px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}.search input::placeholder{color:#706954}.search button,.gold-btn{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#090806;padding:0 18px;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}.select{border:1px solid var(--line);border-radius:12px;background:#080705;color:var(--text);padding:0 12px;font:inherit;font-size:12px;min-width:0}.toolbar-actions{display:flex;gap:8px}.toolbar-actions button{white-space:nowrap}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.stat{border:1px solid var(--line);background:#070604;border-radius:10px;padding:9px 12px;color:var(--muted);font-size:9px;letter-spacing:.08em}.stat b{color:var(--gold2);font-size:12px;margin-right:5px}
+.filters{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;scrollbar-width:thin;scrollbar-color:#59451d #000}.filter{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:#070604;color:var(--muted);padding:9px 13px;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold2);background:rgba(216,182,92,.08)}
+.content-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:16px 0}.content-head h2{font:700 23px "Space Grotesk";margin:0}.content-head p{margin:5px 0 0;color:var(--muted);font-size:10px}.content-head .count{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.channel{position:relative;min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#0b0a07,#030303);padding:13px;cursor:pointer;transition:.2s;min-height:148px;display:flex;flex-direction:column}.channel:hover{transform:translateY(-3px);border-color:rgba(216,182,92,.6);box-shadow:0 12px 35px rgba(216,182,92,.07)}.channel-top{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:#15130e;object-fit:contain;padding:5px;border:1px solid rgba(216,182,92,.12)}.logo-fallback{display:grid;place-items:center;color:var(--gold);font:700 17px "Space Grotesk"}.channel-name{font-size:12px;font-weight:800;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.channel-meta{font-size:9px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.channel-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:13px}.tag{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.live{font-size:8px;color:var(--green);font-weight:900;letter-spacing:.1em}.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px;box-shadow:0 0 8px var(--green)}.fav{position:absolute;right:9px;top:9px;border:0;background:transparent;color:#756b55;font-size:17px;cursor:pointer;padding:2px}.fav.on{color:var(--gold2)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12px}.empty strong{display:block;color:var(--text);font:700 20px "Space Grotesk";margin-bottom:8px}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;margin:12px 0}.spinner{width:13px;height:13px;border:2px solid #51452b;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.player-shell{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);padding:20px;overflow:auto}.player-shell.open{display:grid;place-items:center}.player-modal{width:min(1050px,100%);border:1px solid var(--line);border-radius:18px;background:#050505;overflow:hidden;box-shadow:0 25px 100px #000}.player-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);gap:12px}.playing-title{font:700 16px "Space Grotesk"}.playing-sub{font-size:9px;color:var(--muted);margin-top:4px}.close{border:1px solid var(--line);border-radius:9px;background:#100e09;color:var(--gold2);padding:9px 12px;cursor:pointer}.video-wrap{aspect-ratio:16/9;background:#000;display:grid;place-items:center}.video-wrap video{width:100%;height:100%;max-height:70vh;background:#000}.player-foot{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px}.player-foot a{color:var(--gold2)}.player-message{padding:30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#756d5c;font-size:9px;line-height:1.8}footer a{color:var(--gold2)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}.hero{grid-template-columns:1fr}.hero-side{text-align:left;display:flex;align-items:center;gap:12px}.hero-side strong{font-size:20px}.toolbar{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.toolbar-actions{grid-column:1/-1}.toolbar-actions button{flex:1;min-height:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.channel{padding:10px;min-height:135px}.logo{width:36px;height:36px;flex-basis:36px}.channel-name{font-size:11px}}
+@media(max-width:480px){.nav{height:58px}.brand{font-size:16px}.nav-link{padding:8px;font-size:9px}.hero h1{font-size:54px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.content-head h2{font-size:20px}.player-shell{padding:8px}.player-foot{align-items:flex-start;flex-direction:column}}
 </style>
-  <script src="/js/watchtower.js" defer></script>
-<style id="project-henry-amoled">
-
-/* Project Henry shared AMOLED skin — preserves page-specific layouts */
-:root{color-scheme:dark;--ph-amoled:#000;--ph-panel:#07070c;--ph-panel2:#090806;--ph-cyan:#D8B65C;--ph-blue:#A77A2D;--ph-violet:#F2D98A;--ph-line:rgba(105,124,255,.24);--ph-muted:#a1a8bb}
-html{background:#000!important;scrollbar-color:#59451D #000}
-body{background-color:#000!important;color:#F8F3E6}
-body:before{background-color:transparent}
-a,button{ -webkit-tap-highlight-color:rgba(66,245,255,.12)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ph-cyan)!important;outline-offset:3px}
-button,.btn,.button,[role=button]{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s}
-button:hover,.btn:hover,.button:hover,[role=button]:hover{border-color:rgba(66,245,255,.55)}
-.card,.tile,.panel,.modal,.dialog,.player,.playerbar,.player-box,.media-card,.game-card,.track,.search-panel,.support-card,.support-modal,.status-modal,.stage,.experience-panel{background-color:rgba(5,5,10,.94);border-color:var(--ph-line)}
-.card,.tile,.panel,.media-card,.game-card,.track,.support-card{box-shadow:0 14px 40px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.025)}
-.card:hover,.tile:hover,.media-card:hover,.game-card:hover,.track:hover{border-color:rgba(66,245,255,.42);box-shadow:0 16px 45px rgba(66,245,255,.055),0 0 0 1px rgba(181,108,255,.035)}
-nav,.nav,.topbar,.site-header,.navbar{background:rgba(0,0,0,.82);backdrop-filter:blur(18px);border-color:var(--ph-line)}
-input,textarea,select{background:#050509!important;color:#F8F3E6!important;border-color:var(--ph-line)!important}
-input::placeholder,textarea::placeholder{color:#79839c}
-.btn-primary,.primary-button,.active,.is-active,[aria-current=page]{box-shadow:0 0 22px rgba(66,245,255,.10)}
-.orb,.floating,.floating-object,.cinejoy-float{filter:drop-shadow(0 0 18px rgba(66,245,255,.12))}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-</style>
-<style id="strict-gold-theme">
-/* PROJECT HENRY — STRICT AMOLED BLACK & GOLD OVERRIDES */
-:root{color-scheme:dark;--gold:#D8B65C;--gold-hi:#F2D98A;--gold-deep:#A77A2D;--bg:#000;--panel:#090806;--line:rgba(216,182,92,.24)}
-html,body{background:#000!important;color:#F8F3E6!important}
-body{background-image:radial-gradient(ellipse at 50% -15%,rgba(216,182,92,.055),transparent 42%)!important}
-header,nav,main,section,article,footer,aside,.panel,.card,.tile,.modal,.drawer,.game-panel,.media-card,.station-card,.track-card,.player,.hero,.hub-card,.tool-card,.content-card,.glass,.surface{background-color:#000!important}
-button,a[role=button],.btn,.button,.tab,.filter-btn,.primary-game,.game-button{--accent:#D8B65C}
-button,.btn,.button,.tab,.filter-btn,.primary-game,.game-button{border-color:rgba(216,182,92,.45)!important}
-a,button,.accent,.kicker,.eyebrow,.section-kicker,.brand,.highlight,.active,.score-box b,.game-info h2{color:#E7C979}
-a:hover,button:hover,.tab.active,.filter-btn.active{color:#FFF0B8!important;border-color:#D8B65C!important}
-.card,.panel,.tile,.game-panel,.media-card,.station-card,.track-card,.player,.tool-card,.content-card{border-color:rgba(216,182,92,.2)!important;box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 1px rgba(216,182,92,.035)}
-input,select,textarea{background:#080705!important;color:#F8F3E6!important;border-color:rgba(216,182,92,.35)!important}
-hr,.divider{border-color:rgba(216,182,92,.22)!important}
-</style>
-<style id="strict-gold-theme">/* STRICT PROJECT HENRY GOLD THEME */
-:root{color-scheme:dark;--gold:#D8B65C;--gold-hi:#F2D98A;--gold-deep:#A77A2D;--bg:#000;--panel:#090806;--line:rgba(216,182,92,.24)}
-html,body{background:#000!important;color:#F8F3E6!important}body{background-image:radial-gradient(ellipse at 50% -15%,rgba(216,182,92,.055),transparent 42%)!important}
-header,nav,main,section,article,footer,aside,.panel,.card,.tile,.modal,.drawer,.game-panel,.media-card,.station-card,.track-card,.player,.hero,.hub-card,.tool-card,.content-card,.glass,.surface{background-color:#000!important}
-button,.btn,.button,.tab,.filter-btn,.primary-game,.game-button{border-color:rgba(216,182,92,.45)!important;color:#E7C979!important}a,.accent,.kicker,.eyebrow,.section-kicker,.brand,.highlight,.score-box b{color:#E7C979}a:hover,button:hover,.tab.active,.filter-btn.active{color:#FFF0B8!important;border-color:#D8B65C!important}
-.card,.panel,.tile,.game-panel,.media-card,.station-card,.track-card,.player,.tool-card,.content-card{border-color:rgba(216,182,92,.2)!important;box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 1px rgba(216,182,92,.035)}input,select,textarea{background:#080705!important;color:#F8F3E6!important;border-color:rgba(216,182,92,.35)!important}hr,.divider{border-color:rgba(216,182,92,.22)!important}</style>  <link rel="stylesheet" href="/css/responsive.css?v=1">
 </head>
 <body>
-<div class="hub-particles" id="hubParticles" aria-hidden="true"></div>
-
-<div class="grid"></div><div class="orb a"></div><div class="orb b"></div>
-<a class="cinejoy-float" href="https://cinejoy.pk/" target="_blank" rel="noopener noreferrer" aria-label="Watch now on CineJoy">WATCH NOW</a>
-<header class="top"><div class="container nav"><a class="brand" href="/">HENRY<b>.M</b></a><a class="back" href="/">← PORTFOLIO</a></div></header>
-<main><div class="container">
-<section class="hero">
-<span class="eyebrow">MOVIES / SERIES / TRAILERS</span>
-<h1>MEDIA<br><span>HUB.</span></h1>
-<p>Movies, TV series, trailers and streaming providers.</p>
-<div class="hero-tools">
-<form class="search" id="searchForm"><input id="searchInput" autocomplete="off" placeholder="Search movies, TV shows or people…"><button>SEARCH</button></form>
-<a class="tool-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+<header><div class="wrap nav"><a class="brand" href="/">HENRY<b>.M</b> <span style="color:#8b8068;font:600 10px Inter;letter-spacing:.18em;margin-left:8px">TV GARDEN</span></a><div class="nav-right"><a class="nav-link" href="/">← PROJECT HENRY</a></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">LIVE TELEVISION · WORLDWIDE</div><h1>TV <span>GARDEN.</span></h1><p>Explore free-to-watch live television from around the world. Browse by country, find a channel, and watch directly in your browser where the broadcaster permits it.</p></div><div class="hero-side"><strong id="totalCount">—</strong>CHANNELS INDEXED<br><span id="countryCount">Loading countries…</span></div></section>
+<div class="toolbar">
+<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search channels, countries or languages…" autocomplete="off"><button type="submit">SEARCH</button></form>
+<select class="select" id="countrySelect" aria-label="Choose country"><option value="KE">🇰🇪 Kenya · default</option><option value="all">🌍 All countries</option></select>
+<div class="toolbar-actions"><button class="small-btn" id="favoritesBtn">♡ FAVOURITES</button><button class="small-btn" id="reloadBtn">↻ REFRESH</button></div>
 </div>
-<div class="pill-row" id="tabs">
-<button class="pill active" data-filter="all">ALL</button><button class="pill" data-filter="movie">MOVIES</button><button class="pill" data-filter="series">TV SERIES</button><button class="pill" data-filter="trailer">TRAILERS</button><button class="pill" data-filter="provider">PROVIDERS</button>
-</div>
-</section>
-
-<section class="section" id="latestTrailers">
-<div class="section-head"><div><span>LATEST / RANDOM</span><h2>Fresh YouTube Trailers</h2></div><span>AUTO-SELECTED ON OPEN</span></div>
-<div class="player">
-<div class="player-box" id="youtubePlayer"><div class="player-empty"><div><strong>Loading a fresh trailer…</strong><p>Project Henry is selecting a recent trailer from YouTube. If live discovery is unavailable, a curated trailer is used automatically.</p></div></div></div>
-<div class="queue" id="trailerMeta"><h3>Now playing</h3><p id="trailerTitle" style="color:#b5c2d8;font:700 17px Space Grotesk;margin:0 0 8px">Finding something fresh…</p><small id="trailerSource" style="color:#667692;line-height:1.7">Randomized from recent trailer candidates.</small><button class="tool-btn" id="randomTrailerBtn" style="margin-top:16px;width:100%;justify-content:center">↻ ANOTHER TRAILER</button></div>
-</div>
-</section>
-
-<section class="section" data-section="discover">
-<div class="section-head"><div><h2>Trending Picks</h2></div></div>
-<div class="rail" id="mediaRail"><article class="media-card" data-type="movie" data-title="digger" data-video="7qOE1gZXlB4" data-cinejoy="https://cinejoy.pk/search?query=Digger"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Digger.jpg" alt="Digger poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 7.7</span></div><div class="info"><h3>Digger</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Digger%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Digger" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="doing life" data-cinejoy="https://cinejoy.pk/search?query=Doing%20Life"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Doing%20Life.jpg" alt="Doing Life poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 3.0</span></div><div class="info"><h3>Doing Life</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Doing%20Life%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Doing%20Life" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="verity" data-video="xdPMKhjMSFs" data-cinejoy="https://cinejoy.pk/search?query=Verity"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Verity.jpg" alt="Verity poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 6.7</span></div><div class="info"><h3>Verity</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Verity%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Verity" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="the uprising" data-video="ZVkrhHebz1Q" data-cinejoy="https://cinejoy.pk/search?query=The%20Uprising"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/The%20Uprising.jpg" alt="The Uprising poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 8.1</span></div><div class="info"><h3>The Uprising</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=The%20Uprising%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=The%20Uprising" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="crazy rich, incredibly broke" data-cinejoy="https://cinejoy.pk/search?query=Crazy%20Rich%2C%20Incredibly%20Broke"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Crazy%20Rich%2C%20Incredibly%20Broke.jpg" alt="Crazy Rich, Incredibly Broke poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ —</span></div><div class="info"><h3>Crazy Rich, Incredibly Broke</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Crazy%20Rich%2C%20Incredibly%20Broke%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Crazy%20Rich%2C%20Incredibly%20Broke" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="series" data-title="east of eden" data-video="M9NWvGZViCg" data-cinejoy="https://cinejoy.pk/search?query=East%20of%20Eden"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/East%20of%20Eden.jpg" alt="East of Eden poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 7.9</span></div><div class="info"><h3>East of Eden</h3><p>2026 · TV SERIES</p><div class="watch"><a href="https://www.youtube.com/results?search_query=East%20of%20Eden%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=East%20of%20Eden" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="series" data-title="coven academy" data-video="2sKdv5utHok" data-cinejoy="https://cinejoy.pk/series/298505-coven-academy-2026"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Coven%20Academy.jpg" alt="Coven Academy poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 10.0</span></div><div class="info"><h3>Coven Academy</h3><p>2026 · TV SERIES</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Coven%20Academy%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Coven%20Academy" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="series" data-title="kill jackie" data-cinejoy="https://cinejoy.pk/search?query=Kill%20Jackie"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/Kill%20Jackie.jpg" alt="Kill Jackie poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 10.0</span></div><div class="info"><h3>Kill Jackie</h3><p>2026 · TV SERIES</p><div class="watch"><a href="https://www.youtube.com/results?search_query=Kill%20Jackie%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=Kill%20Jackie" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="war" data-cinejoy="https://cinejoy.pk/search?query=WAR"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/WAR.jpg" alt="WAR poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ 9.0</span></div><div class="info"><h3>WAR</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=WAR%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=WAR" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article><article class="media-card" data-type="movie" data-title="i would rather die" data-cinejoy="https://cinejoy.pk/search?query=I%20Would%20Rather%20Die"><div class="poster"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w500/I%20Would%20Rather%20Die.jpg" alt="I Would Rather Die poster" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="score">★ —</span></div><div class="info"><h3>I Would Rather Die</h3><p>2026 · MOVIE</p><div class="watch"><a href="https://www.youtube.com/results?search_query=I%20Would%20Rather%20Die%202026%20trailer" target="_blank" rel="noopener noreferrer">TRAILER</a><a href="https://cinejoy.pk/search?query=I%20Would%20Rather%20Die" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article></div>
-</section>
-
-
-
-
-
-</div></main>
+<div class="stats"><div class="stat"><b id="visibleCount">0</b> MATCHING CHANNELS</div><div class="stat"><b id="sourceCount">0</b> DATA SOURCES</div><div class="stat"><b id="updatedAt">—</b> LAST LOADED</div></div>
+<div class="filters" id="filters"><button class="filter active" data-category="all">ALL CHANNELS</button><button class="filter" data-category="news">NEWS</button><button class="filter" data-category="sports">SPORTS</button><button class="filter" data-category="movies">MOVIES</button><button class="filter" data-category="entertainment">ENTERTAINMENT</button><button class="filter" data-category="documentary">DOCUMENTARY</button><button class="filter" data-category="kids">KIDS</button><button class="filter" data-category="music">MUSIC</button><button class="filter" data-category="education">EDUCATION</button><button class="filter" data-category="religious">RELIGIOUS</button></div>
+<div class="content-head"><div><h2 id="sectionTitle">Channels in Kenya</h2><p id="sectionSub">Starting with stations closest to home.</p></div><div class="count" id="resultLabel">LOADING</div></div>
+<div class="status" id="loadStatus"><span class="spinner"></span><span>Connecting to worldwide channel directories…</span></div>
+<section class="grid" id="channelGrid"><div class="empty"><strong>Preparing TV Garden</strong>Loading channel directories and stream information.</div></section>
+</main>
+<footer><div class="wrap">Project Henry TV Garden indexes publicly listed streams and channel metadata; it does not host or relay broadcasts. Availability, regional restrictions and browser compatibility are controlled by each broadcaster or source provider. Some listed streams may not play in every location or browser. <br>Data: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">IPTV-org</a> · <a href="https://broadcastatlas.com/official" target="_blank" rel="noopener">Broadcast Atlas official streams</a> · <a href="https://github.com/dearbulut/iptv" target="_blank" rel="noopener">IPTV Nexus</a>.</div></footer>
+<div class="player-shell" id="playerShell" role="dialog" aria-modal="true" aria-label="Live TV player"><div class="player-modal"><div class="player-head"><div><div class="playing-title" id="playingTitle">Live TV</div><div class="playing-sub" id="playingSub">Connecting to stream…</div></div><button class="close" id="closePlayer">✕ CLOSE</button></div><div class="video-wrap" id="videoWrap"><video id="video" controls autoplay playsinline></video></div><div class="player-foot"><span id="playerStatus">Live stream is delivered by its source.</span><a id="officialLink" href="#" target="_blank" rel="noopener">Broadcaster website ↗</a></div></div></div>
 <script>
-async function loadCinejoyCatalogue(){
-  const rail=document.getElementById('mediaRail');
-  if(!rail)return;
-  try{
-    const res=await fetch('/data/cinejoy.json?ts='+Date.now(),{cache:'no-store'});
-    if(!res.ok)throw new Error('Catalogue unavailable');
-    const data=await res.json();
-    const items=Array.isArray(data.items)?data.items:[];
-    // Never replace the curated, verified cards with a partial/blocked sync.
-    // CineJoy currently returns an anti-bot response to some automated runners.
-    if(items.length<5)return;
-    rail.innerHTML=items.slice(0,30).map(item=>{
-      const title=String(item.title||'Untitled');
-      const type=item.type==='series'?'series':'movie';
-      const year=item.year||'2026';
-      const score=item.score?('★ '+item.score):'★ —';
-      const poster=item.poster||'';
-      const cinejoy=item.cinejoy||('https://cinejoy.pk/search?query='+encodeURIComponent(title));
-      const safeTitle=title.replace(/"/g,'&quot;');
-      return '<article class="media-card" data-type="'+type+'" data-title="'+title.toLowerCase().replace(/"/g,'&quot;')+'" data-cinejoy="'+cinejoy+'">'+
-        '<div class="poster">'+
-        (poster?'<img loading="lazy" decoding="async" src="'+poster+'" alt="'+safeTitle+' poster" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'no-poster\')">':'')+
-        '<span class="score">'+score+'</span></div>'+
-        '<div class="info"><h3>'+safeTitle+'</h3><p>'+year+' · '+(type==='series'?'TV SERIES':'MOVIE')+'</p>'+
-        '<div class="watch"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(title+' '+year+' trailer')+'" target="_blank" rel="noopener noreferrer">TRAILER</a>'+
-        '<a href="'+cinejoy+'" target="_blank" rel="noopener noreferrer">PLAY NOW</a></div></div></article>';
-    }).join('');
-    window.cinejoyUpdatedAt=data.updatedAt||'';
-    window.refreshMediaCards(); window.applyCinematicPosters();
-  }catch(err){console.warn('CineJoy sync unavailable:',err)}
-}
-document.addEventListener('DOMContentLoaded',loadCinejoyCatalogue);
-</script><script>
-const input=document.getElementById('searchInput');
-const form=document.getElementById('searchForm');
-let cards=[];
-const providers=[...document.querySelectorAll('#providers .provider')];
-const player=document.getElementById('youtubePlayer');
-
-window.refreshMediaCards=function(){
-  cards=[...document.querySelectorAll('#mediaRail .media-card')];
-  cards.forEach(c=>{
-    if(!c.dataset.bound){
-      c.dataset.bound='1';
-      c.setAttribute('role','link');
-      c.setAttribute('tabindex','0');
-      c.setAttribute('aria-label','Play '+(c.dataset.title||'this title'));
-      const openTitle=()=>{
-        const destination=c.dataset.cinejoy || ('https://cinejoy.pk/search?query='+encodeURIComponent(c.dataset.title||''));
-        window.open(destination,'_blank','noopener,noreferrer');
-      };
-      c.addEventListener('click',e=>{
-        e.preventDefault();
-        e.stopPropagation();
-        openTitle();
-      },true);
-      c.addEventListener('keydown',e=>{
-        if(e.key==='Enter'||e.key===' '){
-          e.preventDefault();
-          openTitle();
-        }
-      });
-    }
-  });
-};
-
-function showTrailer(card){
-  const title=card.dataset.title.replace(/\b\w/g,m=>m.toUpperCase());
-  const id=card.dataset.video;
-  const cinejoy=card.dataset.cinejoy || `https://cinejoy.pk/search?query=${encodeURIComponent(card.dataset.title)}`;
-  if(!id){
-    player.innerHTML='<div class="player-empty"><div><strong>Trailer unavailable</strong><p>Use the button below to play this title.</p></div></div><div class="player-actions"><a class="watch-now" href="'+cinejoy+'" target="_blank" rel="noopener noreferrer">▶ PLAY NOW ↗</a></div>';
-  }else{
-    player.innerHTML='<iframe title="'+title+' official trailer" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="player-actions"><a class="watch-now" href="'+cinejoy+'" target="_blank" rel="noopener noreferrer">▶ PLAY NOW ↗</a></div>';
-  }
-  player.scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-function ytSearch(q){
-  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener,noreferrer');
-}
-
-function runSearch(){
-  const q=input.value.trim().toLowerCase();
-  let matches=0;
-  cards.forEach(c=>{
-    const hit=!q || c.dataset.title.includes(q);
-    c.style.display=hit?'':'none';
-    if(hit) matches++;
-  });
-  providers.forEach(p=>{
-    const hit=!q || p.textContent.toLowerCase().includes(q);
-    p.style.display=hit?'':'none';
-  });
-  if(q && matches===0){
-    player.innerHTML='<div class="player-empty"><div><strong>No title in the current catalogue</strong><p>Try another title, or search YouTube for a wider catalogue.</p><button class="tool-btn" style="margin-top:14px" onclick="ytSearch('+JSON.stringify(q)+')">SEARCH YOUTUBE ↗</button></div></div>';
-  }
-}
-form.addEventListener('submit',e=>{e.preventDefault();runSearch();});
-input.addEventListener('input',runSearch);
-
-function playTrailerById(id,title,source){if(!id)return;player.innerHTML='<iframe title="'+title.replace(/"/g,'&quot;')+'" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';const t=document.getElementById('trailerTitle'),s=document.getElementById('trailerSource');if(t)t.textContent=title;if(s)s.textContent=source||'YouTube trailer';}
-const curatedTrailers=[{id:'MQOlsUOKtt4',title:'New Movie Trailers 2026 & 2027'},{id:'MA-46-B3xnI',title:'New Movie Trailers 2026'},{id:'7qOE1gZXlB4',title:'Digger — Trailer'},{id:'xdPMKhjMSFs',title:'Verity — Trailer'},{id:'M9NWvGZViCg',title:'East of Eden — Trailer'},{id:'2sKdv5utHok',title:'Coven Academy — Trailer'},{id:'ZVkrhHebz1Q',title:'The Uprising — Trailer'}];
-let recentTrailerPool=[];
-function pickCuratedTrailer(){const item=curatedTrailers[Math.floor(Math.random()*curatedTrailers.length)];playTrailerById(item.id,item.title,'Curated fallback trailer');}
-async function loadFreshYouTubeTrailers(){try{const res=await fetch('/api/youtube-trailers',{cache:'no-store'});if(!res.ok)throw new Error('endpoint unavailable');const data=await res.json();if(Array.isArray(data.items)&&data.items.length){recentTrailerPool=data.items.filter(x=>x&&x.id).slice(0,30);const item=recentTrailerPool[Math.floor(Math.random()*recentTrailerPool.length)];playTrailerById(item.id,item.title||'Fresh YouTube Trailer','Recently uploaded / live YouTube discovery');return;}}catch(e){console.info('Live YouTube discovery unavailable; using curated fallback.')}pickCuratedTrailer();}
-document.getElementById('randomTrailerBtn')?.addEventListener('click',()=>{if(recentTrailerPool.length){const item=recentTrailerPool[Math.floor(Math.random()*recentTrailerPool.length)];playTrailerById(item.id,item.title||'Fresh YouTube Trailer','Recently uploaded / live YouTube discovery');}else pickCuratedTrailer();});
-loadFreshYouTubeTrailers();
-
-document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
- document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
- p.classList.add('active');
- const f=p.dataset.filter;
- cards.forEach(c=>c.style.display=(f==='all'||f===c.dataset.type||f==='provider'||f==='trailer')?'':'none');
- if(f==='provider') document.getElementById('providers').scrollIntoView({behavior:'smooth',block:'center'});
- else document.getElementById('mediaRail').scrollIntoView({behavior:'smooth',block:'center'});
-}));
-
-function bindPosterKeys(){
- document.querySelectorAll('#mediaRail .media-card .poster').forEach(p=>{
-  if(p.dataset.bound)return;
-  p.dataset.bound='1';
-  p.setAttribute('role','button');p.setAttribute('tabindex','0');
-  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.closest('.media-card').click();}});
- });
-}
-const oldRefresh=window.refreshMediaCards;
-window.refreshMediaCards=function(){oldRefresh();bindPosterKeys();};
+(function(){
+'use strict';
+const SOURCES=[
+ {name:'IPTV-org playlist',url:'https://iptv-org.github.io/iptv/index.m3u',kind:'m3u'},
+ {name:'Broadcast Atlas official',url:'https://broadcastatlas.com/official.m3u',kind:'m3u'},
+ {name:'IPTV Nexus health index',url:'https://dearbulut.github.io/iptv/api/v1/channels.online.json',kind:'json'}
+];
+const $=id=>document.getElementById(id);
+let channels=[],filtered=[],activeCategory='all',favoritesOnly=false,playerHls=null;
+const favorites=new Set(JSON.parse(localStorage.getItem('ph-tv-favs')||'[]'));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function countryName(code){try{return new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code}catch(e){return code||'Unknown'}}
+function guessCategory(text){const s=norm(text);if(/news|current affairs|business news/.test(s))return'news';if(/sport|football|soccer|cricket|tennis/.test(s))return'sports';if(/movie|film|cinema/.test(s))return'movies';if(/kids|children|cartoon|junior/.test(s))return'kids';if(/documentary|nature|wildlife|history/.test(s))return'documentary';if(/music|radio|concert/.test(s))return'music';if(/education|learning|university/.test(s))return'education';if(/relig|church|islam|gospel/.test(s))return'religious';return'entertainment'}
+function parseAttrs(line){const out={};const re=/([\w-]+)="([^"]*)"/g;let m;while((m=re.exec(line)))out[m[1].toLowerCase()]=m[2];return out}
+function parseM3U(text,source){const lines=text.split(/\r?\n/);const out=[];let meta=null;for(const line0 of lines){const line=line0.trim();if(!line)continue;if(line.startsWith('#EXTINF')){const comma=line.lastIndexOf(',');const attrs=parseAttrs(line);meta={id:attrs['tvg-id']||'',name:comma>=0?line.slice(comma+1).trim():(attrs['tvg-name']||'Unknown channel'),logo:attrs['tvg-logo']||'',country:((attrs['tvg-country']||'').split(/[;,]/)[0]||'').trim().toUpperCase(),language:attrs['tvg-language']||'',category:attrs['group-title']||'General',url:'',source:source};}else if(!line.startsWith('#')&&meta){meta.url=line;if(!/radio|audio only/i.test(meta.category+' '+meta.name)){out.push(meta)}meta=null;}}return out}
+function fromJson(row,source){const streams=Array.isArray(row.streams)?row.streams:[];const valid=streams.filter(s=>s&&s.url);return {id:row.id||'',name:row.name||row.title||'Unknown channel',logo:row.logo||row.image||'',country:String(row.country||row.country_code||'').toUpperCase(),language:(row.languages||[]).join(', '),category:(row.categories||[]).join(', ')||'General',url:valid[0]?.url||row.url||'',streams:valid.map(s=>({url:s.url,source:(s.sources||[]).join(', ')||source,health:s.health?.status||''})),source,website:row.website||'',online:row.online!==false,score:row.score||0};}
+function keyOf(c){return norm(c.id||c.name)+'|'+(c.country||'')}
+function merge(list){const map=new Map();for(const raw of list){if(!raw.name||!raw.url&&!raw.streams?.length)continue;const key=keyOf(raw);let c=map.get(key);if(!c){c={...raw,urls:[],sources:new Set(),categories:new Set()};map.set(key,c)}if(raw.logo&&!c.logo)c.logo=raw.logo;if(raw.website&&!c.website)c.website=raw.website;if(raw.url)c.urls.push({url:raw.url,source:raw.source||'Public playlist'});(raw.streams||[]).forEach(s=>c.urls.push({url:s.url,source:s.source||raw.source,health:s.health}));c.sources.add(raw.source||'Directory');String(raw.category||'General').split(/[;,]/).forEach(x=>c.categories.add(x.trim()));}
+return [...map.values()].map(c=>({...c,urls:[...new Map(c.urls.filter(x=>x.url).map(x=>[x.url,x])).values()],sources:[...c.sources],categories:[...c.categories]})).filter(c=>c.urls.length)}
+async function fetchOne(src){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);try{const r=await fetch(src.url,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);if(src.kind==='m3u')return parseM3U(await r.text(),src.name);const data=await r.json();return (Array.isArray(data)?data:(data.channels||data.items||[])).map(x=>fromJson(x,src.name));}finally{clearTimeout(timer)}}
+async function load(){ $('loadStatus').innerHTML='<span class="spinner"></span><span>Loading worldwide TV directories. Large playlists can take a moment…</span>';const results=await Promise.allSettled(SOURCES.map(fetchOne));let all=[],ok=0;results.forEach((r,i)=>{if(r.status==='fulfilled'){all=all.concat(r.value);ok++;}else console.warn('TV source failed:',SOURCES[i].name,r.reason)});channels=merge(all);$('sourceCount').textContent=ok;$('totalCount').textContent=channels.length.toLocaleString();$('countryCount').textContent=new Set(channels.map(c=>c.country).filter(Boolean)).size+' countries represented';$('updatedAt').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});populateCountries();$('loadStatus').innerHTML=ok?'<span style="color:var(--green)">●</span><span>'+ok+' of '+SOURCES.length+' directories connected. Stream availability varies by region.</span>':'<span style="color:#e6a16d">●</span><span>Live sources could not be reached. Check your connection and refresh.</span>';applyFilters();}
+function populateCountries(){const sel=$('countrySelect');const current=sel.value||'KE';const counts={};channels.forEach(c=>{if(c.country)counts[c.country]=(counts[c.country]||0)+1});const sorted=Object.keys(counts).sort((a,b)=>countryName(a).localeCompare(countryName(b)));sel.innerHTML='<option value="KE">🇰🇪 Kenya · default</option><option value="all">🌍 All countries ('+channels.length.toLocaleString()+')</option>'+sorted.filter(c=>c!=='KE').map(c=>'<option value="'+c+'">'+esc(countryName(c))+' ('+counts[c]+')</option>').join('');sel.value=counts[current]||current==='all'?'all':current;if(!counts[sel.value]&&sel.value!=='all')sel.value='all';}
+function applyFilters(){const q=norm($('searchInput').value);const country=$('countrySelect').value||'KE';filtered=channels.filter(c=>{const countryOk=country==='all'||c.country===country;const categoryText=norm([...c.categories].join(' '));const catOk=activeCategory==='all'||guessCategory(categoryText+' '+c.name)===activeCategory||categoryText.includes(activeCategory);const queryOk=!q||norm([c.name,c.country,c.language,c.category,c.id].join(' ')).includes(q);const favOk=!favoritesOnly||favorites.has(keyOf(c));return countryOk&&catOk&&queryOk&&favOk});filtered.sort((a,b)=>(Number(b.online)-Number(a.online))||(Number(b.score||0)-Number(a.score||0))||a.name.localeCompare(b.name));$('visibleCount').textContent=filtered.length.toLocaleString();$('resultLabel').textContent=filtered.length.toLocaleString()+' CHANNELS';const country= $('countrySelect').value;$('sectionTitle').textContent=favoritesOnly?'Your favourites':country==='all'?'Worldwide channels':'Channels in '+countryName(country);$('sectionSub').textContent=country==='KE'&&!favoritesOnly?'Starting with stations closest to home.':country==='all'?'Browse the combined worldwide directory.':'Browse channels listed for '+countryName(country)+'.';render();}
+function render(){const grid=$('channelGrid');if(!filtered.length){grid.innerHTML='<div class="empty"><strong>No channels found</strong>Try another search, category or country. Some countries have fewer publicly listed streams.</div>';return;}const shown=filtered.slice(0,360);grid.innerHTML=shown.map(c=>{const key=keyOf(c);const category=[...c.categories].find(Boolean)||'General';const logo=c.logo?'<img class="logo" loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.outerHTML=\\'<div class=&quot;logo logo-fallback&quot;>'+esc(c.name.slice(0,1).toUpperCase())+'</div>\\'">':'<div class="logo logo-fallback">'+esc(c.name.slice(0,1).toUpperCase())+'</div>';return '<article class="channel" data-key="'+esc(key)+'" tabindex="0" role="button" aria-label="Watch '+esc(c.name)+'"><button class="fav '+(favorites.has(key)?'on':'')+'" data-fav="'+esc(key)+'" aria-label="Toggle favourite">'+(favorites.has(key)?'♥':'♡')+'</button><div class="channel-top">'+logo+'<div style="min-width:0;padding-right:12px"><div class="channel-name">'+esc(c.name)+'</div><div class="channel-meta">'+esc(countryName(c.country))+(c.language?' · '+esc(c.language.split(',')[0]):'')+'</div></div></div><div class="channel-bottom"><span class="tag">'+esc(category)+'</span><span class="live">STREAM</span></div></article>'}).join('')+(filtered.length>shown.length?'<div class="empty">Showing '+shown.length+' of '+filtered.length.toLocaleString()+' channels. Refine your search to narrow the list.</div>':'');}
+function openChannel(c){$('playerShell').classList.add('open');$('playingTitle').textContent=c.name;$('playingSub').textContent=countryName(c.country)+' · '+([...c.categories].join(', ')||'Live television');$('officialLink').href=c.website||'#';$('officialLink').style.display=c.website?'':'none';$('playerStatus').textContent='Trying '+c.urls.length+' available stream'+(c.urls.length===1?'':'s')+'.';const wrap=$('videoWrap');wrap.innerHTML='<video id="video" controls autoplay playsinline></video>';const video=$('video');let idx=0;function tryNext(){if(idx>=c.urls.length){wrap.innerHTML='<div class="player-message"><strong style="display:block;color:var(--text);font:700 18px Space Grotesk;margin-bottom:8px">This stream could not be played here.</strong>The channel may be offline, geo-restricted, or require browser headers. Try another channel or open the broadcaster website if available.<br><button class="small-btn" id="retryStream" style="margin-top:15px">TRY AGAIN</button></div>';const retry=document.getElementById('retryStream');if(retry)retry.onclick=()=>openChannel(c);return;}const item=c.urls[idx++];$('playerStatus').textContent='Source '+idx+' of '+c.urls.length+' · '+(item.source||'Public stream');if(playerHls){playerHls.destroy();playerHls=null;}if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=item.url;video.play().catch(()=>{});video.onerror=tryNext;}else if(window.Hls&&Hls.isSupported()&&/\\.m3u8($|\\?)/i.test(item.url)){playerHls=new Hls({enableWorker:true,lowLatencyMode:true});playerHls.loadSource(item.url);playerHls.attachMedia(video);playerHls.on(Hls.Events.ERROR,(event,data)=>{if(data.fatal)tryNext()});}else{video.src=item.url;video.play().catch(()=>{});video.onerror=tryNext;}}tryNext();}
+function closePlayer(){if(playerHls){playerHls.destroy();playerHls=null;}const shell=$('playerShell');shell.classList.remove('open');const v=$('video');if(v){v.pause();v.removeAttribute('src');v.load();}}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();applyFilters()});$('searchInput').addEventListener('input',applyFilters);$('countrySelect').addEventListener('change',()=>{favoritesOnly=false;$('favoritesBtn').classList.remove('active');applyFilters()});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));activeCategory=b.dataset.category;applyFilters()});$('channelGrid').addEventListener('click',e=>{const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();const key=fav.dataset.fav;if(favorites.has(key))favorites.delete(key);else favorites.add(key);localStorage.setItem('ph-tv-favs',JSON.stringify([...favorites]));applyFilters();return;}const card=e.target.closest('.channel');if(card){const c=channels.find(x=>keyOf(x)===card.dataset.key);if(c)openChannel(c)}});$('channelGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('channel')){e.preventDefault();e.target.click()}});$('favoritesBtn').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;$('favoritesBtn').style.color=favoritesOnly?'var(--gold2)':'';applyFilters()});$('reloadBtn').addEventListener('click',load);$('closePlayer').addEventListener('click',closePlayer);$('playerShell').addEventListener('click',e=>{if(e.target===$('playerShell'))closePlayer()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});load();
+})();
 </script>
-<script>
-(()=>{const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;const wrap=document.getElementById('hubParticles');if(!wrap)return;const count=window.innerWidth<600?16:window.innerWidth<1000?26:36;for(let i=0;i<count;i++){const p=document.createElement('span');p.className='hub-particle';p.style.left=(Math.random()*100)+'%';p.style.top=(65+Math.random()*35)+'%';p.style.animationDuration=(12+Math.random()*20)+'s';p.style.animationDelay=(-Math.random()*20)+'s';wrap.appendChild(p)}})();
-</script>
-<script>
-/* Project Henry cinematic poster resolver */
-window.PROJECT_HENRY_POSTERS={"digger":"https://movingstory-prod.imgix.net/mx/posters/digger-dbb628c2.jpg","doing life":"https://static.titlovi.com/img/0352/352707-tt36429458.jpg","verity":"https://images.flickdirect.com/cache/movies/verity-2026/q82-012000-verity-2026-poster.jpg","the uprising":"https://statiskt.filmbladet.se/bilder/315/830bd2ce651eae504ec5bd047ec5fc2f37136967-the-uprising.webp","crazy rich, incredibly broke":"https://de.web.img2.acsta.net/img/1e/91/1e916639286e52b09e1640aefaa18f06.jpg","east of eden":"https://cdn.moviefone.com/admin-uploads/highlights/images/east-of-eden-season-1-official-poster_1778695739.webp","coven academy":"https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/C1D3EE8EED45054923F98223F3487D0C4951C5F25FB34DC6BEA3990888D2BE08/compose?format=webp&width=1280","kill jackie":"https://cloudimages2.broadwayworld.com/upload13/2458047/0000465e65146758-image002.jpg?format=auto&width=800","war":"https://media.eiga.com/images/buzz/121653/0fe1f9b621d67137.jpg","i would rather die":"https://images.filmibeat.com/img/popcorn/ws_images/i%20would%20rather%20die-6602/i%20would%20rather%20die-6602.jpg"};
-function applyCinematicPosters(){
-  const map=window.PROJECT_HENRY_POSTERS||{};
-  document.querySelectorAll('#mediaRail .media-card').forEach(card=>{
-    const key=(card.dataset.title||card.querySelector('.info h3')?.textContent||'').trim().toLowerCase();
-    const url=map[key];
-    if(!url)return;
-    const poster=card.querySelector('.poster');
-    if(!poster)return;
-    let img=poster.querySelector('img');
-    if(!img){
-      img=document.createElement('img');
-      img.loading='lazy'; img.decoding='async';
-      poster.prepend(img);
-    }
-    img.src=url;
-    img.alt=(card.querySelector('.info h3')?.textContent||key)+' poster';
-    img.onerror=()=>{img.style.display='none';poster.classList.add('no-poster')};
-  });
-}
-document.addEventListener('DOMContentLoaded',applyCinematicPosters);
-window.applyCinematicPosters=applyCinematicPosters;
-</script><script>
-/* Force movie/series tiles to act like PLAY NOW, even if older card handlers exist. */
-document.addEventListener('click',function(e){
-  const card=e.target.closest('#mediaRail .media-card');
-  if(!card)return;
-  const link=e.target.closest('a');
-  if(link && /TRAILER/i.test(link.textContent||''))return;
-  e.preventDefault();
-  e.stopPropagation();
-  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-  const destination=card.dataset.cinejoy || ('https://cinejoy.pk/search?query='+encodeURIComponent(card.dataset.title||''));
-  window.open(destination,'_blank','noopener,noreferrer');
-},true);
-</script>
-<script src="/js/amoled-float.js" defer></script>
-</body>
-</html>
+</body></html>
