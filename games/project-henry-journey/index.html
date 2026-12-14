@@ -73,6 +73,25 @@ function makeCityBuilding(x,z,w,h,d,wallColor,kind='office',seed=0){
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
  const facade=new THREE.Mesh(new THREE.PlaneGeometry(w*.94,h*.94),new THREE.MeshBasicMaterial({map:tex}));
  facade.position.set(x,h/2,z+d/2+.035);scene.add(facade);
+ // Add real depth to the façades: framed glazing, projecting balconies, shop doors and ledges.
+ if(h>13){
+  const rows=Math.min(10,Math.max(2,Math.floor(h/4.1))),cols=Math.min(6,Math.max(2,Math.floor(w/4.2)));
+  const glassMats=['#8eb8c6','#b7d2d5','#6e9eae','#d5c8a8'];
+  for(let rr=0;rr<rows;rr++)for(let cc=0;cc<cols;cc++){
+   const wx=x-w*.39+cc*(w*.78/Math.max(1,cols-1)),wy=3.2+rr*((h-5)/Math.max(1,rows));
+   const ww=Math.min(2.25,w/(cols+1)*.56),wh=1.55;
+   const pane=box(ww,wh,.13,mat(glassMats[(rr+cc+seed)%glassMats.length],.24),wx,wy,z+d/2+.16);
+   scene.add(pane);
+   const sill=box(ww+.22,.13,.24,mat('#d7d2c5'),wx,wy-wh/2-.08,z+d/2+.22);scene.add(sill);
+   if((rr+cc+seed)%4===0){
+    const balcony=box(ww+.55,.16,.85,mat('#b9b8ae'),wx,wy-wh/2-.23,z+d/2+.48);scene.add(balcony);
+    const rail=box(ww+.55,.12,.09,mat('#454e50'),wx,wy-.05,z+d/2+.88);scene.add(rail);
+   }
+  }
+ }
+ // Ground-floor entrance and a recessed-looking dark doorway.
+ const door=box(Math.min(2.1,w*.16),3.2,.16,mat('#343c3d'),x-w*.23,1.65,z+d/2+.16);scene.add(door);
+ const doorGlass=box(Math.min(1.55,w*.12),2.25,.08,mat('#6f9eaa',.22),x-w*.23,1.75,z+d/2+.26);scene.add(doorGlass);
  const roof=box(w+.7,.65,d+.7,mat('#51595a'),x,h+.3,z);scene.add(roof);
  if(h>18){const tank=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,2.1,12),mat('#aeb9b7'));tank.position.set(x-w*.25,h+1.7,z);scene.add(tank)}
  if(kind==='shop'){
