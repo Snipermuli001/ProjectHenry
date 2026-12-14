@@ -15,10 +15,26 @@
 <div class="bottom-hud"><span id="npc-count">People nearby: 0</span><span id="world-state">Clear weather · Connected world</span></div><div id="toast" role="status"></div><div class="crosshair">+</div>
 <section id="start-screen" class="start-screen"><div class="start-panel"><div class="eyebrow">A KENYAN OPEN-WORLD STORY</div><h1>PROJECT HENRY<br><em>THE JOURNEY</em></h1><p>One connected world. Nairobi, Mtito Andei and Mombasa. Independent characters have their own routines, goals and memories.</p><button id="start-button">ENTER THE WORLD</button><small>Prototype 0.1 · Keyboard and mouse · Three.js</small></div></section>
 </div>
+<script>
+(function(){
+ const show=(message)=>{const screen=document.getElementById('start-screen');if(!screen)return;screen.style.display='grid';screen.innerHTML='<div class="start-panel"><div class="eyebrow">PROJECT HENRY · LOADING PROBLEM</div><h1>THE WORLD DID NOT LOAD</h1><p>'+String(message).replace(/[<>&]/g,'')+'</p><p>Check your internet connection, allow the 3D engine CDN, and reload the page.</p><a href="/games.html" style="color:#e0bd67">Back to Games</a></div>';};
+ window.addEventListener('error',e=>{if(e.message)show(e.message)});
+ window.addEventListener('unhandledrejection',e=>show(e.reason?.message||'The 3D engine failed to start.'));
+ setTimeout(()=>{if(!document.querySelector('#game-root canvas')&&!document.querySelector('#start-screen').dataset.started)show('The 3D scene did not initialise. The page may not have received its JavaScript module.');},12000);
+ document.getElementById('start-button')?.addEventListener('click',()=>document.getElementById('start-screen').dataset.started='1');
+})();
+</script>
 <script type="module">
-import * as THREE from 'three';
+let THREE;
+try { THREE=await import('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js'); }
+catch(firstError) {
+  try { THREE=await import('https://unpkg.com/three@0.128.0/build/three.module.js'); }
+  catch(secondError) { throw new Error('Could not load the 3D engine from either CDN. Check your internet connection or browser content blocker.'); }
+}
 const root=document.querySelector('#game-root');
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+let renderer;
+try { renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); }
+catch(error) { document.querySelector('#start-screen').innerHTML='<div class="start-panel"><h1>3D GRAPHICS UNAVAILABLE</h1><p>Your browser could not start WebGL. Update your browser, enable hardware acceleration, then reload this game.</p><p style="color:#e0bd67">Technical detail: '+String(error.message||error)+'</p><a href="/games.html" style="color:#e0bd67">Back to Games</a></div>'; throw error; }
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;root.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#aab7b7');scene.fog=new THREE.Fog('#aab7b7',130,950);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,4200);
@@ -44,6 +60,49 @@ regions.forEach((r,ri)=>{
  const blocks=[[-60,-12,22,13,18],[58,-10,26,18,22],[-78,55,18,10,15],[76,66,23,12,18],[-30,108,28,16,20],[35,-105,32,24,25],[-110,-80,17,9,16],[112,-82,20,15,20]];
  blocks.forEach((b,i)=>{const building=box(b[2],b[3],b[4],mat(r.colors[i%r.colors.length]),b[0],b[3]/2,b[1]);g.add(building);const roof=box(b[2]+.5,.4,b[4]+.5,mat('#4b4e4b'),b[0],b[3]+.2,b[1]);g.add(roof)});
 });
+
+// Build a visibly populated Kenyan roadside scene: shopfronts, trees, streetlights and vehicles.
+const vehicleMaterials={blue:mat('#245b8a'),white:mat('#e6e2d6'),red:mat('#a33e32'),yellow:mat('#d5ae3f'),black:mat('#202426'),glass:new THREE.MeshStandardMaterial({color:'#8fa9b5',metalness:.25,roughness:.18}),rubber:mat('#171819'),chrome:mat('#b7b9b4',.3)};
+function makeVehicle(type,color,x,z,rotation=0){
+ const group=new THREE.Group(),paint=mat(color,.38),dark=vehicleMaterials.black;
+ const length=type==='truck'?9:type==='matatu'?7:4.6,width=type==='truck'?2.7:2.05,height=type==='truck'?2.6:1.55;
+ group.add(box(width*.94,height*.48,length*.78,paint,0,height*.53,0));
+ group.add(box(width*.84,height*.48,length*.42,vehicleMaterials.glass,0,height*.95,-length*.08));
+ if(type==='truck')group.add(box(width*.98,2.1,length*.46,mat('#b8b2a3'),0,2.5,length*.36));
+ if(type==='matatu'){group.add(box(width*.99,.22,length*.74,vehicleMaterials.yellow,0,height*.83,0));group.add(box(.06,.65,length*.72,vehicleMaterials.white,width*.51,height*.9,0))}
+ const wheelZ=[-length*.29,length*.29];
+ wheelZ.forEach(wz=>[-1,1].forEach(side=>{const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.2,14),vehicleMaterials.rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(side*(width*.51),.4,wz);wheel.castShadow=true;group.add(wheel)}));
+ [-1,1].forEach(side=>{const lamp=box(.34,.2,.08,mat('#f7e8bb'),side*(width*.31),.62,-length*.4);group.add(lamp)});
+ group.position.set(x,0,z);group.rotation.y=rotation;scene.add(group);return group;
+}
+function makeTree(x,z,scale=1,leaf='#58734a'){
+ const group=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*scale,.24*scale,2.2*scale,7),mat('#60432e'));trunk.position.y=1.1*scale;group.add(trunk);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25*scale,9,7),mat(leaf));crown.position.y=2.7*scale;crown.scale.set(1.05,.85,1);crown.castShadow=true;group.add(crown);group.position.set(x,0,z);scene.add(group);
+}
+function makeStreetLight(x,z){
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,6,7),mat('#454b48'));pole.position.set(x,3,z);scene.add(pole);
+ const arm=box(.08,.08,1.4,mat('#454b48'),x,5.8,z-.55);scene.add(arm);
+ const bulb=new THREE.Mesh(new THREE.BoxGeometry(.55,.13,.3),new THREE.MeshBasicMaterial({color:'#fff0c6'}));bulb.position.set(x,5.7,z-1.15);scene.add(bulb);
+}
+regions.forEach((r,ri)=>{
+ for(let i=0;i<8;i++){const side=i%2?1:-1;const z=r.z-125+Math.floor(i/2)*62;makeTree(side*(75+(i%3)*12),z,ri===2?1.2:.85,ri===0?'#6e7948':ri===1?'#527653':'#3f7853')}
+ for(let i=0;i<4;i++)makeStreetLight(i%2?34:-34,r.z-95+i*62);
+ makeVehicle('matatu',ri===0?'#d7b33f':ri===1?'#2470a5':'#2f7867',-19,r.z+18,.05);
+ makeVehicle('car',ri===0?'#b7c2c8':ri===1?'#b33e32':'#d8d5c9',21,r.z-22,Math.PI);
+ makeVehicle('truck','#d6d0bd',-13,r.z-88,0);
+});
+const storefronts=[
+ ['M-PESA AGENT','#247c55'],['GENERAL SHOP','#d2a64a'],['PHONE REPAIRS','#346e9c'],['HOTEL & CAFE','#9c563d']
+];
+regions.forEach((r,ri)=>storefronts.forEach((entry,i)=>{
+ const x=-82+i*54,z=r.z+132;
+ const shop=box(24,9,17,mat(ri===2?'#d5b78e':ri===1?'#9a9d9a':'#b99c75'),x,4.5,z);scene.add(shop);
+ const awning=box(24,1.1,3,mat(entry[1]),x,7.3,z-9);scene.add(awning);
+ const sign=box(18,1.6,.25,mat('#242521'),x,8.2,z-8.9);scene.add(sign);
+ const board=document.createElement('canvas');board.width=512;board.height=96;const c=board.getContext('2d');c.fillStyle='#f3e6c8';c.font='bold 42px Arial';c.textAlign='center';c.fillText(entry[0],256,65);
+ const texture=new THREE.CanvasTexture(board);const label=new THREE.Mesh(new THREE.PlaneGeometry(17.5,1.4),new THREE.MeshBasicMaterial({map:texture}));label.position.set(x,8.2,z-9.05);scene.add(label);
+}));
+
 const ROUTINES={trader:[[6,'open shop'],[8,'serve customers'],[13,'restock'],[14,'serve customers'],[19,'close shop'],[20,'go home']],worker:[[5,'commute'],[8,'work'],[12,'take a break'],[13,'work'],[17,'commute'],[19,'go home']],resident:[[7,'run errands'],[10,'personal time'],[17,'meet friends'],[21,'go home']],guard:[[6,'start shift'],[8,'patrol'],[13,'take a break'],[14,'patrol'],[18,'end shift']]};
 class Agent{
  constructor(o){Object.assign(this,o);this.memory=[];this.relationships=new Map();this.needs={energy:1,social:.4,safety:.8};this.goal='starting day';this.schedule=ROUTINES[o.role]||ROUTINES.resident;this.nextThink=0;this.home=o.home||'town';}
@@ -58,6 +117,8 @@ regions.forEach((r,ri)=>names.forEach(([name,role],i)=>{
  const group=new THREE.Group();const shirt=mat(['#526b60','#77604e','#7b6c83','#4c657e','#9b7654'][i%5]);const skin=mat(['#79553f','#8b6048','#6e4938'][i%3]);
  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.8,10),shirt);torso.position.y=1.05;torso.castShadow=true;group.add(torso);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);head.position.y=1.58;head.castShadow=true;group.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.176,10,8),mat('#211b17'));hair.scale.set(1,.55,1);hair.position.y=1.68;group.add(hair);
+ for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CylinderGeometry(.065,.075,.62,7),shirt);arm.position.set(side*.31,1.02,0);arm.rotation.z=side*.16;group.add(arm);const leg=new THREE.Mesh(new THREE.CylinderGeometry(.085,.095,.7,7),mat('#333536'));leg.position.set(side*.12,.35,0);group.add(leg);}
  group.position.set(x,0,z);scene.add(group);
  const target=new THREE.Vector3(x+(Math.random()-.5)*18,0,z+(Math.random()-.5)*18);
  people.push(new Agent({id:r.id+'-'+i,name,role,group,target,homeX:x,homeZ:z}));
