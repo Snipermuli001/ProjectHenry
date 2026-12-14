@@ -43,7 +43,7 @@ footer{display:none}
 
 <div class="content-head"><div><h2 id="sectionTitle">Channels in Kenya</h2></div><div class="count" id="resultLabel">LOADING</div></div>
 <div class="status" id="loadStatus" hidden><span class="spinner"></span><span>Connecting to worldwide channel directories…</span></div>
-<section class="wall-section" id="wallSection"><div class="wall-layout" id="cctvGrid"><div class="wall-main" id="wallMain"></div><aside class="wall-controls"><select class="select" id="countrySelect" aria-label="Choose country"><option value="KE">🇰🇪 Kenya</option><option value="all">🌍 All countries</option></select><select class="filter-select" id="stationSelect" aria-label="Choose TV station"><option value="">Select a station…</option></select></aside></div><div class="wall-note"></div></section><section class="grid" id="channelGrid"><div class="empty"><strong>Preparing TV Garden</strong>Loading channel directories and stream information.</div></section>
+<section class="wall-section" id="wallSection"><div class="wall-layout" id="cctvGrid"><div class="wall-main" id="wallMain"></div><aside class="wall-controls"><select class="select" id="countrySelect" aria-label="Choose country"><option value="KE">🇰🇪 Kenya</option><option value="all">🌍 All countries</option></select><select class="filter-select" id="stationSelect" aria-label="Choose TV station"><option value="">Select a station…</option></select></aside></div><div class="wall-note"></div></section><section class="grid" id="channelGrid" hidden></section>
 </main>
 <footer><div class="wrap">Project Henry TV Garden indexes publicly listed streams and channel metadata; it does not host or relay broadcasts. Availability, regional restrictions and browser compatibility are controlled by each broadcaster or source provider. Some listed streams may not play in every location or browser. <br>Data: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">IPTV-org</a> · <a href="https://broadcastatlas.com/official" target="_blank" rel="noopener">Broadcast Atlas official streams</a> · <a href="https://github.com/dearbulut/iptv" target="_blank" rel="noopener">IPTV Nexus</a>.</div></footer>
 <script>
@@ -53,7 +53,8 @@ const SOURCES=[
  {name:'IPTV-org Kenya playlist',url:'https://iptv-org.github.io/iptv/countries/ke.m3u',kind:'m3u',country:'KE'},
  {name:'IPTV-org worldwide playlist',url:'https://iptv-org.github.io/iptv/index.m3u',kind:'m3u'},
  {name:'Broadcast Atlas official',url:'https://broadcastatlas.com/official.m3u',kind:'m3u'},
- {name:'IPTV Nexus health index',url:'https://dearbulut.github.io/iptv/api/v1/channels.online.json',kind:'json'}
+ {name:'IPTV Nexus online channels',url:'https://dearbulut.github.io/iptv/api/v1/channels.online.json',kind:'json'},
+ {name:'IPTV Nexus Kenya directory',url:'https://dearbulut.github.io/iptv/api/v1/by-country/ke.json',kind:'json'}
 ];
 const $=id=>document.getElementById(id);
 let channels=[],filtered=[],activeCategory='all',favoritesOnly=false,playerHls=null;
