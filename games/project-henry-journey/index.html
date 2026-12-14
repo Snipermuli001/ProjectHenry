@@ -56,7 +56,7 @@ const names=[['Njeri','trader'],['Kamau','worker'],['Asha','resident'],['Otieno'
 regions.forEach((r,ri)=>names.forEach(([name,role],i)=>{
  const x=(i%4)*25-38+(Math.random()-.5)*7,z=r.z+Math.floor(i/4)*42-24+(Math.random()-.5)*8;
  const group=new THREE.Group();const shirt=mat(['#526b60','#77604e','#7b6c83','#4c657e','#9b7654'][i%5]);const skin=mat(['#79553f','#8b6048','#6e4938'][i%3]);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.65,3,7),shirt);torso.position.y=1.05;torso.castShadow=true;group.add(torso);
+ const torso=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.8,10),shirt);torso.position.y=1.05;torso.castShadow=true;group.add(torso);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);head.position.y=1.58;head.castShadow=true;group.add(head);
  group.position.set(x,0,z);scene.add(group);
  const target=new THREE.Vector3(x+(Math.random()-.5)*18,0,z+(Math.random()-.5)*18);
