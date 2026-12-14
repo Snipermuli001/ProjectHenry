@@ -50,8 +50,10 @@ footer{display:none}
 (function(){
 'use strict';
 const SOURCES=[
- {name:'Nexonic recently verified live channels',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u',kind:'m3u'},
- {name:'Free-TV curated free-to-air channels',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',kind:'m3u'}
+ {name:'IPTV-org Kenya playlist',url:'https://iptv-org.github.io/iptv/countries/ke.m3u',kind:'m3u',country:'KE'},
+ {name:'IPTV-org worldwide playlist',url:'https://iptv-org.github.io/iptv/index.m3u',kind:'m3u'},
+ {name:'IPTV Nexus online channels',url:'https://dearbulut.github.io/iptv/api/v1/channels.online.json',kind:'json'},
+ {name:'IPTV Nexus Kenya directory',url:'https://dearbulut.github.io/iptv/api/v1/by-country/ke.json',kind:'json'}
 ];
 const $=id=>document.getElementById(id);
 let channels=[],filtered=[],activeCategory='all',favoritesOnly=false,playerHls=null;
